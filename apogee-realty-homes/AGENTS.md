@@ -1,19 +1,42 @@
 # AGENTS.md — Apogee Realty Homes
 
 ## 1. Product Overview
-Apogee Realty Homes is a responsive real estate web platform focused on property and project display, property discovery, lead capture, and internal admin management.
+Apogee Realty Homes is a responsive real estate web platform focused on property and project display, property discovery, lead capture, and internal admin management across Nairobi and Kiambu, Kenya.
 
-- **Stack:** Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide React
+- **Stack:** Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide React, Neon PostgreSQL
+- **Prepared by:** NGAZI Digital Lab
+- **Official Contact Details:**
+  - Phone / WhatsApp: `+254 721 426 508`
+  - Email: `info@apogeerealtyhomes.co.ke`
+  - Locations: `Kiambu & Nairobi, Kenya`
 - **Primary Audience:** Homebuyers, tenants, and property landlords/investors
 - **Tone & Copy Standard:** Clear, accessible, jargon-free language across all UI copy and form labels
 
 ---
 
-## 2. Page Architecture (12-Page Scope)
+## 2. Specification Hierarchy & Folder Rules
+Keep all agent specifications inside `.agents/` and keep `src/` strictly for application code.
+1. **Copy, Routes, SEO & Microcopy (`.agents/02-page-copy-and-seo.md` & `.agents/05-global-shell-and-legal.md`):** Use approved strings verbatim. Never copy placeholder text, foreign locations (`Mumbai`, `Bandra`, etc.), currencies (`₹`), or brand names (`Raivat`) from `.agents/reference/inspiration.html`.
+2. **Backend, Database & Media SEO (`.agents/01-data-and-backend.md`):** Follow the Neon PostgreSQL schema, 2 GB storage optimization rules, and mandatory media SEO metadata (`alt_text`, `seo_title`, `seo_description`, `seo_keywords`).
+3. **Features, Chat Agent & Admin Portal (`.agents/03-features-and-chat-agent.md`):** Follow exact rules for filtering, 3-item shortlist, forms, context-aware AI chat lead capture, and `/admin`.
+4. **Visual System & Motion (`.agents/04-design-and-motion.md` & `.agents/reference/inspiration.html`):** Adapt layout rhythm, typography, color contrast, and scroll/curtain motion patterns.
+5. **Execution Sequence (`.agents/IMPLEMENTATION_PLAN.md`):** Execute one phase at a time and verify builds before advancing.
+
+---
+
+## 3. Non-Negotiable Guardrails
+- **Media & Element SEO Enforcement:** Every uploaded image or video MUST store and render dedicated SEO labels (`alt_text`, `seo_title`, `seo_description`, and `seo_keywords`). Never render raw filenames as alt text or omit SEO tags on media, pages, or JSON-LD schemas.
+- **No Fabricated Claims:** Preserve unconfirmed placeholders (such as Estate Agents Registration Board status, team profiles, and client testimonials) until real data is provided.
+- **Accessibility & Motion:** Meet WCAG 2.1 AA contrast and form labeling, and respect `prefers-reduced-motion: reduce`.
+- **Scope Discipline:** Defer Phase 2 features (such as a Swahili language toggle) unless explicitly instructed.
+
+---
+
+## 4. Page Architecture (12-Page Scope + Maintenance)
 1. `/` — **Home:** Storytelling landing page with hero section, smart search bar, featured listings and projects, service highlights, trust indicators, and conversion CTAs.
 2. `/properties` — **Properties & Projects Catalog:** Filterable showcase of properties and projects with multi-criteria filtering (location, price range, bedrooms, property/project type, amenities, availability status).
 3. `/properties/[slug]` — **Dedicated Property / Project Detail Page:** Dynamic route with high-resolution gallery, video tour embed, specs, neighbourhood info, status badge, shortlist toggle, and direct viewing/inquiry form.
-4. `/shortlist` — **Shortlist & Comparison View:** Side-by-side comparison of up to 3 saved listings with one-tap WhatsApp sharing.
+4. `/shortlist` — **Shortlist & Comparison View:** Side-by-side comparison of up to 3 saved listings with one-tap WhatsApp sharing (`noindex`).
 5. `/property-management` — **Property Management:** Service overview page with landlord inquiry flow.
 6. `/consultations` — **Real Estate Consultations:** Advisory service page with investor/buyer consultation booking form (captures budget, preferred location, and timeline).
 7. `/book-viewing` — **Site Viewing Scheduler:** Dedicated flow for scheduling physical or virtual property or project visits.
@@ -21,44 +44,13 @@ Apogee Realty Homes is a responsive real estate web platform focused on property
 9. `/contact` — **Contact:** General inquiry form, office contact details, direct click-to-call, and floating WhatsApp trigger.
 10. `/faq` — **FAQs:** Categorized buyer, tenant, and landlord frequently asked questions.
 11. `/privacy` & `/terms` — **Legal Pages:** Privacy policy and terms of service (counts as 2 pages).
-12. `/admin` (Protected) — **Admin Management Portal:** Authenticated internal dashboard for creating, updating, toggling status/featured flags, and removing listings and projects, plus viewing incoming leads.
+12. `/admin` (Protected) — **Admin Management Portal:** Authenticated internal dashboard for creating, updating, toggling status/featured flags, uploading SEO-tagged media, and removing listings and projects, plus viewing incoming leads.
 
-*(Note: `/maintenance` serves as a temporary route controlled by environment variables during development.)*
-
----
-
-## 3. Core Functionalities & Business Logic
-
-### A. Admin Capabilities & Content Display
-- Protected `/admin` portal for authorized team/admin users to manage property and project listings (`create`, `read`, `update`, `delete`) and review submitted inquiries/viewing requests.
-- **Availability Statuses:** Every listing must support a single active status enum: `AVAILABLE`, `UNDER_OFFER`, `SOLD`, `RENTED`.
-- **Featured Flag:** Boolean `isFeatured` toggle to highlight priority properties and projects on the homepage.
-- **Media Handling:** Support multiple images per listing plus optional video walkthrough URL, optimized for fast loading within a 2 GB total storage budget.
-
-### B. Property Discovery, Shortlisting & Comparison
-- Multi-filter search and discovery tools shared across the homepage and `/properties`.
-- Persist shortlisted listing IDs client-side (`localStorage` + React state) so visitors can save options without creating an account.
-- Allow users to compare up to **3 listings side by side** across price, location, bedrooms, bathrooms, size, amenities, and availability status.
-- Include a **Share via WhatsApp** button that formats shortlisted titles, prices, and direct links into a pre-filled `https://wa.me/` message.
-
-### C. Lead Capture Flows
-- Dedicated, intent-specific inquiry forms:
-  1. **Site Viewing Request** (linked to specific listing + preferred date/time).
-  2. **Landlord Property Management Inquiry** (property location, unit count, management needs).
-  3. **Buyer/Investor Consultation** (budget range, target area, purchase timeline).
-
-### D. 24/7 AI Chat Assistant
-- Persistent floating chat widget available across public pages.
-- Grounded in Apogee's active listings, services, and FAQs to answer visitor questions, surface relevant properties/projects, and capture lead contact details (name, phone/WhatsApp, email, inquiry summary).
-
-### E. Search & AI Discoverability (Technical SEO & Structured Data)
-- Dynamic `generateMetadata` (title, description, Open Graph tags) on every page and detail route.
-- JSON-LD structured data (`RealEstateAgent` on global/about pages; `RealEstateListing` / `Residence` schema on `/properties/[slug]`) so search engines and AI search tools can index listings accurately.
-- Automated `sitemap.ts` and `robots.ts` excluding `/admin` and `/maintenance`.
+*(Note: `/maintenance` serves as a temporary route controlled by `NEXT_PUBLIC_MAINTENANCE_MODE` in `src/middleware.ts`.)*
 
 ---
 
-## 4. Directory Structure
+## 5. Directory Structure
 ```text
 src/
 ├── middleware.ts              # Handles NEXT_PUBLIC_MAINTENANCE_MODE gate
@@ -76,20 +68,25 @@ src/
 │   ├── about/page.tsx
 │   ├── contact/page.tsx
 │   ├── faq/page.tsx
+│   ├── privacy/page.tsx
+│   ├── terms/page.tsx
 │   ├── admin/                 # Protected admin dashboard & lead viewer
-│   └── api/                   # Route handlers for listings, inquiries, and AI chat
+│   ├── sitemap.ts             # Dynamic sitemap excluding /admin & /maintenance
+│   ├── robots.ts              # Robots rules excluding /admin & /maintenance
+│   └── api/                   # Route handlers for listings, media, inquiries, and AI chat
 ├── components/
-│   ├── ui/                    # Reusable buttons, badges, inputs, modals
+│   ├── ui/                    # Reusable buttons, badges, inputs, modals, motion primitives
 │   ├── layout/                # Navbar, Footer, WhatsApp floating button
-│   ├── properties/            # PropertyCard, FilterBar, CompareDrawer, StatusBadge
-│   ├── forms/                 # ViewingForm, LandlordForm, ConsultationForm
+│   ├── properties/            # PropertyCard, FilterBar, MediaGallery, CompareDrawer, StatusBadge
+│   ├── forms/                 # ViewingForm, LandlordForm, ConsultationForm, ContactForm
 │   └── chat/                  # AI Chat Assistant widget
 ├── lib/
-│   ├── db.ts                  # Database client & queries
+│   ├── db.ts                  # Neon PostgreSQL client & typed queries
+│   ├── media-seo.ts           # Image compression (AVIF/WebP) & SEO metadata helpers
 │   ├── schema.ts              # JSON-LD structured data generators
 │   └── whatsapp.ts            # WhatsApp deep-link & shortlist formatter
 └── types/
-    └── property.ts            # TypeScript interfaces & status enums
+    └── property.ts            # TypeScript interfaces, media SEO types & status enums
 
 <!-- BEGIN:nextjs-agent-rules -->
 
