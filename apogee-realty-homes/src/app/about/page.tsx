@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
 import { ClientTestimonialsSlider } from '@/components/about/ClientTestimonialsSlider';
 import {
   ArchitecturalWireframeSvg,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 const ABOUT_HERO_PHOTO =
-  'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1800';
+  '/uploads/pages/contact1.jpg';
 const PILLARS_BANNER_PHOTO =
   'https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=1600';
 
@@ -73,23 +73,6 @@ export default function AboutPage() {
         imageSrc={ABOUT_HERO_PHOTO}
         imageAlt="Modern residential exterior inspected by Apogee Realty Homes in Nairobi"
         imageTitle="About Apogee Realty Homes"
-        actions={
-          <>
-            <a
-              href="#our-story"
-              className="btn-gleam inline-flex items-center gap-2 rounded-full bg-[#0B0C0E] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#F5C400] transition-transform hover:-translate-y-0.5"
-            >
-              <span>Our Story</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <Link
-              href="/properties"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B0C0E] bg-white px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#0B0C0E] transition-colors hover:bg-[#FEF8DB]"
-            >
-              <span>Browse Listings</span>
-            </Link>
-          </>
-        }
       />
 
       {/* 2. OUR STORY + OFFSET YELLOW ARCHITECTURAL WIREFRAME (#FFFFFF) */}
@@ -102,7 +85,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <SlideInReveal direction="left">
                 <RooflineAccent />
-                <h2 className="mt-5 font-heading text-3xl tracking-tight text-[#141619] sm:text-4xl lg:text-[2.65rem]">
+                <h2 className="mt-5 font-heading text-3xl tracking-tight text-[#2b304e] sm:text-4xl lg:text-[2.65rem]">
                   <span className="font-light">Our Story & </span>
                   <span className="font-bold">Practical Focus</span>
                 </h2>
@@ -136,12 +119,8 @@ export default function AboutPage() {
             </div>
 
             <div className="relative py-6 lg:col-span-6">
-              <div
-                aria-hidden="true"
-                className="absolute right-0 top-0 h-56 w-56 rounded-2xl bg-[#F5C400]"
-              />
               <SlideInReveal direction="right">
-                <div className="glass-card relative z-10 mr-4 mt-6 rounded-2xl p-6 sm:p-10">
+                <div className="glass-card relative z-10 rounded-2xl p-6 sm:p-10">
                   <ArchitecturalWireframeSvg />
                 </div>
               </SlideInReveal>
@@ -166,16 +145,16 @@ export default function AboutPage() {
 
           <div className="relative z-10 mx-auto max-w-[1440px] px-5 text-center sm:px-8 lg:px-12">
             <FadeUp>
-              <span className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#0B0C0E]">
+              <span className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#2b304e]">
                 Agency Pillars
               </span>
-              <h2 className="mt-2 font-heading text-3xl tracking-tight text-[#0B0C0E] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-2 font-heading text-3xl tracking-tight text-[#2b304e] sm:text-4xl lg:text-5xl">
                 <span className="font-light">How we uphold </span>
                 <span className="font-bold">every mandate</span>
               </h2>
               <div
                 aria-hidden="true"
-                className="mx-auto mt-6 h-[2px] w-16 bg-[#0B0C0E]"
+                className="mx-auto mt-6 h-[2px] w-16 bg-[#2b304e]"
               />
             </FadeUp>
           </div>
@@ -190,14 +169,14 @@ export default function AboutPage() {
                   <article className="glass-card card-glass-hover group flex h-full flex-col justify-between rounded-2xl p-8 sm:p-10">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5C400] text-[#0B0C0E] transition-transform duration-300 group-hover:-rotate-6">
+                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5C400] text-[#2b304e] transition-transform duration-300 group-hover:-rotate-6">
                           <Icon className="h-6 w-6" />
                         </span>
-                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A5E00]">
+                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b304e]">
                           {pillar.category}
                         </span>
                       </div>
-                      <h3 className="mt-7 font-heading text-2xl font-bold tracking-tight text-[#141619]">
+                      <h3 className="mt-7 font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                         {pillar.title}
                       </h3>
                       <p className="mt-3.5 text-sm leading-relaxed text-zinc-600">
@@ -217,22 +196,15 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12">
             <div className="relative lg:col-span-5">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-5 -left-5 hidden h-52 w-52 rounded-2xl bg-[#F5C400] sm:block"
-              />
-              <CurtainReveal variant="gleam" className="glass-card relative z-10 rounded-2xl p-6">
-                <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-xl border border-dashed border-[#F5C400] bg-[#FEF8DB]/65 p-8 text-center">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#F5C400] text-[#0B0C0E] shadow-sm">
-                    <HouseMarkIcon className="h-7 w-7" />
-                  </span>
-                  <p className="mt-5 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#8A5E00]">
-                    Founder Portrait Slot
-                  </p>
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-zinc-700">
-                    [Placeholder — Official Founder headshot to be placed here upon client
-                    approval.]
-                  </p>
+              <CurtainReveal variant="gleam" className="glass-card relative z-10 rounded-2xl p-3">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/uploads/pages/profile.jpeg"
+                    alt="Carol Karimi, Founder and Principal Advisor at Apogee Realty Homes"
+                    title="Carol Karimi — Founder & Principal Advisor"
+                    className="h-full w-full object-cover object-top"
+                  />
                 </div>
               </CurtainReveal>
             </div>
@@ -240,50 +212,50 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <FadeUp>
                 <RooflineAccent />
-                <p className="mt-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#8A5E00]">
-                  Leadership & Principal
+                <p className="mt-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#2b304e]">
+                  Leadership &amp; Principal
                 </p>
-                <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#141619] sm:text-4xl">
-                  [Placeholder — Founder Name]
+                <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[#2b304e] sm:text-4xl">
+                  Carol Karimi
                 </h2>
                 <p className="mt-1.5 text-base font-medium text-zinc-600">
-                  Founder & Principal Advisor · {APOGEE_LOCATIONS_DISPLAY}
+                  Founder &amp; Principal Advisor · {APOGEE_LOCATIONS_DISPLAY}
                 </p>
 
                 <div className="mt-7 space-y-5 text-base leading-relaxed text-zinc-700 sm:text-lg">
                   <p>
-                    [Placeholder — Verified biography summarizing background across Nairobi property
-                    sales, lettings, advisory, and portfolio oversight to be inserted after client
-                    sign-off.]
+                    Carol Karimi founded Apogee Realty Homes to bring clarity, verified ownership
+                    records, and responsive representation to residential buyers, tenants, and
+                    landlords across Nairobi.
                   </p>
                   <p>
                     Every viewing request, valuation discussion, and landlord management agreement
-                    is routed directly through our main brokerage desk for accountability.
+                    is handled directly by our team for complete accountability.
                   </p>
                 </div>
 
-                <div className="mt-9 flex flex-wrap gap-5 border-t border-zinc-300/70 pt-7 text-sm text-zinc-700">
+                <div className="mt-9 flex flex-wrap gap-5 border-t border-zinc-300/70 pt-7 text-sm text-[#2b304e]">
                   <a
                     href="tel:+254721426508"
-                    className="inline-flex items-center gap-2 font-medium hover:text-[#8A5E00]"
+                    className="inline-flex items-center gap-2 font-medium hover:text-[#F5C400]"
                   >
-                    <Phone className="h-4 w-4 text-[#F5C400]" aria-hidden="true" />
+                    <Phone className="h-5 w-5 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{APOGEE_PHONE_DISPLAY}</span>
                   </a>
                   <a
                     href={`mailto:${APOGEE_EMAIL}`}
-                    className="inline-flex items-center gap-2 font-medium hover:text-[#8A5E00]"
+                    className="inline-flex items-center gap-2 font-medium hover:text-[#F5C400]"
                   >
-                    <Mail className="h-4 w-4 text-[#F5C400]" aria-hidden="true" />
+                    <Mail className="h-5 w-5 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
                     <span>{APOGEE_EMAIL}</span>
                   </a>
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-button-gleam inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em]"
+                    className="btn-yellow inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em]"
                   >
-                    <span>Message Desk on WhatsApp</span>
+                    <span>Get in Touch on WhatsApp</span>
                   </a>
                 </div>
               </FadeUp>

@@ -19,10 +19,8 @@ export const metadata: Metadata = {
   ],
 };
 
-const FAQ_HERO_PHOTO =
-  'https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1800';
-const FAQ_SIDE_PHOTO =
-  'https://images.pexels.com/photos/2121121/pexels-photo-2121121.jpeg?auto=compress&cs=tinysrgb&w=1000';
+const FAQ_HERO_PHOTO = '/uploads/pages/home.jpg';
+const FAQ_SIDE_PHOTO = '/uploads/pages/houseinside2.jpg';
 
 const FAQ_CATEGORIES = [
   {
@@ -107,7 +105,7 @@ export default function FaqPage() {
                 </CurtainReveal>
 
                 <div className="p-5">
-                  <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#8A5E00]">
+                  <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#2b304e]">
                     Topics
                   </h2>
                   <nav aria-label="FAQ categories" className="mt-4 flex flex-col gap-1.5">
@@ -115,7 +113,7 @@ export default function FaqPage() {
                       <a
                         key={category.id}
                         href={`#${category.id}`}
-                        className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#141619] transition-colors hover:bg-[#FEF8DB] hover:text-[#8A5E00]"
+                        className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#2b304e] transition-colors hover:bg-[#FEF8DB] hover:text-[#2b304e]"
                       >
                         {category.title}
                       </a>
@@ -150,16 +148,16 @@ export default function FaqPage() {
               {FAQ_CATEGORIES.map((category, catIdx) => (
                 <DropReveal key={category.id} delayMs={catIdx * 70}>
                   <div id={category.id} className="scroll-mt-28">
-                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#141619]">
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                       {category.title}
                     </h2>
 
                     <div className="glass-card mt-5 divide-y divide-zinc-200/80 rounded-2xl px-7 py-2">
                       {category.items.map((item) => (
                         <details key={item.question} className="group py-5">
-                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-medium text-[#141619] [&::-webkit-details-marker]:hidden">
+                          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-medium text-[#2b304e] [&::-webkit-details-marker]:hidden">
                             <span>{item.question}</span>
-                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F6F8] text-[#8A5E00] transition-transform duration-300 group-open:rotate-45 group-open:bg-[#F5C400] group-open:text-[#0B0C0E]">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F6F8] text-[#2b304e] transition-transform duration-300 group-open:rotate-45 group-open:bg-[#F5C400] group-open:text-[#2b304e]">
                               <Plus className="h-4 w-4" aria-hidden="true" />
                             </span>
                           </summary>

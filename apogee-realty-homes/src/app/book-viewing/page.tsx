@@ -17,8 +17,7 @@ export const metadata: Metadata = {
   ],
 };
 
-const BOOK_VIEWING_HERO_PHOTO =
-  'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1800';
+const BOOK_VIEWING_HERO_PHOTO = '/uploads/pages/property_inspection.jpg';
 
 async function BookViewingLoader() {
   const properties = await getProperties();
@@ -38,7 +37,7 @@ export default function BookViewingPage() {
         actions={
           <Link
             href="/properties"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B0C0E] bg-white px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#0B0C0E] transition-colors hover:bg-[#FEF8DB]"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-[#2b304e] bg-white px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#2b304e] transition-colors hover:bg-[#FEF8DB]"
           >
             <span>Browse All Listings</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

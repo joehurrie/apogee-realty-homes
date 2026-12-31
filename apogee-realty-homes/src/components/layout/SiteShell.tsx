@@ -21,7 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <ShortlistProvider>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#0a0a0a] focus:px-4 focus:py-2 focus:text-xs focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#2b304e] focus:px-4 focus:py-2 focus:text-xs focus:text-white"
       >
         Skip to main content
       </a>

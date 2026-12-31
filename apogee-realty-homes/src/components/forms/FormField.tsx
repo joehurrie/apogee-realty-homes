@@ -23,7 +23,7 @@ export function FormField({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8A5E00]"
+        className="mb-2 block font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2b304e]"
       >
         {label}
         {required ? (
@@ -51,7 +51,7 @@ export function FormField({
 }
 
 export const FORM_INPUT_CLASS =
-  'w-full border-0 border-b border-zinc-200 bg-transparent px-0 py-2.5 text-sm text-[#141619] placeholder:text-zinc-400 transition-colors focus:border-b-2 focus:border-[#F5C400] focus:outline-none aria-[invalid=true]:border-red-700';
+  'w-full rounded-xl border border-[#2b304e]/15 bg-white px-4 py-3 text-sm text-[#2b304e] placeholder:text-[#2b304e]/45 transition-all duration-200 focus:border-[#2b304e] focus:ring-2 focus:ring-[#F5C400]/45 focus:outline-none aria-[invalid=true]:border-red-700';
 
 export function buildDescribedBy(id: string, error?: string, hint?: string) {
   if (error) return `${id}-error`;

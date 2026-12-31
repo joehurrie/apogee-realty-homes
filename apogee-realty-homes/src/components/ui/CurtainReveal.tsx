@@ -32,7 +32,7 @@ export function CurtainReveal({
   const curtainColorMap: Record<NonNullable<CurtainRevealProps['variant']>, string> = {
     cream: 'bg-white',
     muted: 'bg-[#F5F6F8]',
-    dark: 'bg-[#111316]',
+    dark: 'bg-[#2b304e]',
     gleam: 'bg-[#F5C400]',
   };
 

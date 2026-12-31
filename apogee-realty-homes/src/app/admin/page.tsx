@@ -51,7 +51,7 @@ export default function AdminPage() {
     <Suspense
       fallback={
         <div
-          className="flex min-h-screen items-center justify-center bg-[#F9F8F6] text-xs font-display uppercase tracking-[0.2em] text-zinc-500"
+          className="flex min-h-screen items-center justify-center bg-[#F5F6F8] text-xs font-display uppercase tracking-[0.2em] text-[#2b304e]"
           aria-busy="true"
         >
           Loading Admin Portal...

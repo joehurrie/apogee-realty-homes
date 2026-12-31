@@ -18,10 +18,8 @@ import {
 import { getProperties, getPropertyBySlug } from '@/lib/db';
 import { APOGEE_LOCATIONS_DISPLAY, formatKesPrice } from '@/lib/whatsapp';
 
-const FALLBACK_HERO_PHOTO =
-  'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1600';
-const RELATED_BANNER_PHOTO =
-  'https://images.pexels.com/photos/206172/pexels-photo-206172.jpeg?auto=compress&cs=tinysrgb&w=1600';
+const FALLBACK_HERO_PHOTO = '/uploads/pages/home.jpg';
+const RELATED_BANNER_PHOTO = '/uploads/pages/housesoverhead.jpg';
 
 export async function generateStaticParams() {
   const properties = await getProperties();
@@ -180,14 +178,14 @@ async function PropertyDetailContent({
             <StatusBadge status={property.status} />
             <Link
               href={`/book-viewing?property=${encodeURIComponent(property.slug)}`}
-              className="btn-gleam inline-flex items-center gap-2 rounded-full bg-[#0B0C0E] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#F5C400] transition-transform hover:-translate-y-0.5"
+              className="btn-gleam inline-flex items-center gap-2 rounded-full bg-[#2b304e] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#F5C400] transition-transform hover:-translate-y-0.5"
             >
               <span>Book Site Viewing</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/properties"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0B0C0E] bg-white px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#0B0C0E] transition-colors hover:bg-[#FEF8DB]"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#2b304e] bg-white px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#2b304e] transition-colors hover:bg-[#FEF8DB]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>All Properties</span>
@@ -196,26 +194,35 @@ async function PropertyDetailContent({
         }
       />
 
-      {/* 2. OVERVIEW + HAIRLINE SPECS LEDGER BESIDE STICKY GLASS ACTIONS (#F5F6F8 dot matrix) */}
-      <section className="bg-world-dots w-full bg-[#F5F6F8] py-24 lg:py-32">
+      {/* 2. PROMINENT PROPERTY IMAGE GALLERY FIRST */}
+      {imageMedia.length > 0 && (
+        <section className="w-full bg-white py-16 lg:py-20">
+          <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+            <PropertyFilmstripGallery photos={imageMedia} title={property.title} />
+          </div>
+        </section>
+      )}
+
+      {/* 3. DESCRIPTION + SPECIFICATIONS + DIRECT CONTACT & SHORTLIST (#F5F6F8 dot matrix) */}
+      <section className="bg-world-dots w-full bg-[#F5F6F8] py-20 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-            <div className="space-y-14 lg:col-span-7">
+            <div className="space-y-12 lg:col-span-7">
               <DropReveal immediate className="glass-card rounded-2xl p-8 sm:p-10">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#8A5E00]">
+                <div className="type-label flex items-center gap-2 text-[#2b304e]">
                   <MapPin className="h-4 w-4 text-[#F5C400]" aria-hidden="true" />
                   <span>
                     {property.location}, {property.region}
                   </span>
                 </div>
-                <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl">
-                  Property Overview
+                <h2 className="type-heading mt-3 font-bold text-[#2b304e]">
+                  Property Description
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-zinc-700">
+                <p className="type-body mt-4 text-zinc-700">
                   {property.overview}
                 </p>
                 {property.surroundings && (
-                  <p className="mt-4 border-t border-zinc-100 pt-4 text-sm leading-relaxed text-zinc-600">
+                  <p className="type-body mt-4 border-t border-zinc-100 pt-4 text-zinc-600">
                     {property.surroundings}
                   </p>
                 )}
@@ -223,7 +230,7 @@ async function PropertyDetailContent({
 
               {/* Hairline Specification Ledger */}
               <div>
-                <h2 className="font-heading text-2xl font-bold tracking-tight text-[#141619]">
+                <h2 className="font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                   Key Specifications
                 </h2>
                 <dl className="glass-card mt-5 divide-y divide-zinc-200/80 rounded-2xl px-7 py-2">
@@ -233,7 +240,7 @@ async function PropertyDetailContent({
                       className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center"
                     >
                       <dt className="text-sm text-zinc-500">{row.label}</dt>
-                      <dd className="text-sm font-semibold text-[#141619]">{row.value}</dd>
+                      <dd className="text-sm font-semibold text-[#2b304e]">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -242,16 +249,16 @@ async function PropertyDetailContent({
               {/* Utilities & Amenities */}
               {property.amenities.length > 0 && (
                 <div>
-                  <h2 className="font-heading text-2xl font-bold tracking-tight text-[#141619]">
+                  <h2 className="font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                     Utilities & Features
                   </h2>
                   <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {property.amenities.map((amenity) => (
                       <li
                         key={amenity}
-                        className="card-glass-hover flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-[#141619]"
+                        className="card-glass-hover flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-[#2b304e]"
                       >
-                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5C400] text-[#0B0C0E]">
+                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5C400] text-[#2b304e]">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                         <span>{amenity}</span>
@@ -273,7 +280,7 @@ async function PropertyDetailContent({
                 />
 
                 <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6">
-                  <div className="flex items-center gap-2.5 text-[#8A5E00]">
+                  <div className="flex items-center gap-2.5 text-[#2b304e]">
                     <ShieldCheck className="h-5 w-5 text-[#F5C400]" aria-hidden="true" />
                     <span className="font-display text-xs font-semibold uppercase tracking-[0.16em]">
                       Viewing Protocol
@@ -286,7 +293,7 @@ async function PropertyDetailContent({
                   </p>
                   <Link
                     href={`/properties?location=${encodeURIComponent(property.location)}`}
-                    className="mt-4 inline-block font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#8A5E00] underline decoration-[#F5C400] underline-offset-4 hover:text-[#141619]"
+                    className="mt-4 inline-block font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#2b304e] underline decoration-[#F5C400] underline-offset-4 hover:text-[#F5C400]"
                   >
                     More listings in {property.location}
                   </Link>
@@ -297,22 +304,13 @@ async function PropertyDetailContent({
         </div>
       </section>
 
-      {/* 3. INTERACTIVE PHOTO FILMSTRIP GALLERY (#FFFFFF) */}
-      {imageMedia.length > 0 && (
-        <section className="flex min-h-[85vh] w-full flex-col justify-center bg-white py-24 lg:py-32">
-          <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-            <PropertyFilmstripGallery photos={imageMedia} title={property.title} />
-          </div>
-        </section>
-      )}
-
-      {/* 4. DEDICATED FULL-WIDTH VIDEO TOUR (#F5F6F8) when video exists */}
+      {/* 4. DEDICATED FULL-WIDTH VIDEO TOUR (#FFFFFF) when video exists */}
       {videoMedia.length > 0 && (
         <section className="flex min-h-[85vh] w-full flex-col justify-center bg-[#F5F6F8] py-24 lg:py-32">
           <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
             <div className="mb-10 max-w-2xl">
               <RooflineAccent />
-              <h2 className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#141619] sm:text-3xl">
+              <h2 className="mt-4 font-heading text-2xl font-bold tracking-tight text-[#2b304e] sm:text-3xl">
                 Video Walkthrough
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
@@ -353,11 +351,11 @@ async function PropertyDetailContent({
 
             <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-end sm:px-8 lg:px-12">
               <div>
-                <h2 className="font-heading text-3xl tracking-tight text-[#0B0C0E] sm:text-4xl">
+                <h2 className="font-heading text-3xl tracking-tight text-[#2b304e] sm:text-4xl">
                   <span className="font-light">Nearby & </span>
                   <span className="font-bold">Related Listings</span>
                 </h2>
-                <p className="mt-2 text-sm font-medium text-[#0B0C0E]/85">
+                <p className="mt-2 text-sm font-medium text-[#2b304e]/85">
                   Additional verified properties across Nairobi.
                 </p>
               </div>

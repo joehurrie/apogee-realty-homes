@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { KeyHomeIcon } from '@/components/ui/HouseMotifs';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -29,19 +29,19 @@ export function OffMarketBriefCard({
 
   return (
     <article
-      className={`glass-card card-glass-hover flex h-full flex-col justify-between rounded-2xl border border-[#F5C400]/75 bg-[#FEF8DB]/78 p-7 text-[#141619] sm:p-9 ${className}`}
+      className={`glass-card card-glass-hover flex h-full flex-col justify-between rounded-2xl border border-[#F5C400]/75 bg-[#FEF8DB]/78 p-7 text-[#2b304e] sm:p-9 ${className}`}
     >
       <div>
         <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5C400]/45 text-[#0B0C0E] ring-1 ring-[#F5C400]">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F5C400]/45 text-[#2b304e] ring-1 ring-[#F5C400]">
             <KeyHomeIcon className="h-5 w-5" />
           </span>
-          <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#8A5E00]">
+          <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b304e]">
             Active Mandates
           </span>
         </div>
 
-        <h3 className="mt-7 font-heading text-2xl font-bold tracking-tight text-[#141619]">
+        <h3 className="mt-7 font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
           {title}
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-zinc-700">{description}</p>
@@ -63,7 +63,7 @@ export function OffMarketBriefCard({
           className="glass-button inline-flex w-full items-center justify-between rounded-full px-5 py-3 font-display text-[11px] font-bold uppercase tracking-[0.14em]"
         >
           <span>Request Private Search</span>
-          <ArrowUpRight className="h-4 w-4 text-[#8A5E00]" aria-hidden="true" />
+          <ArrowUpRight className="h-4 w-4 text-[#2b304e]" aria-hidden="true" />
         </Link>
       </div>
     </article>

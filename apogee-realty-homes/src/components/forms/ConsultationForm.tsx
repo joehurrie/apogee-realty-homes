@@ -229,8 +229,8 @@ export function ConsultationForm() {
                 aria-pressed={active}
                 className={`rounded-full border px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
                   active
-                    ? 'border-[#F5C400] bg-[#F5C400] text-[#0B0C0E]'
-                    : 'border-zinc-200 bg-[#F5F6F8] text-zinc-700 hover:border-[#F5C400]'
+                    ? 'border-[#2b304e] bg-[#2b304e] text-white'
+                    : 'border-[#2b304e]/20 bg-white text-[#2b304e] hover:border-[#2b304e]'
                 }`}
               >
                 {mode}
@@ -254,7 +254,7 @@ export function ConsultationForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="btn-gleam inline-flex w-full items-center justify-center rounded-full bg-[#F5C400] px-7 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0C0E] transition-all hover:bg-[#FFD426] gleam-shadow disabled:opacity-60 sm:w-auto"
+        className="btn-yellow inline-flex w-full items-center justify-center rounded-full px-7 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] disabled:opacity-60 sm:w-auto"
       >
         {submitting ? 'Submitting Request...' : 'Schedule a Consultation'}
       </button>

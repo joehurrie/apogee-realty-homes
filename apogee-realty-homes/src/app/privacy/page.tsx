@@ -13,8 +13,7 @@ export const metadata: Metadata = {
     'How Apogee Realty Homes collects, stores, and uses personal information submitted via viewing bookings, consultations, and enquiries.',
 };
 
-const PRIVACY_HERO_PHOTO =
-  'https://images.pexels.com/photos/206172/pexels-photo-206172.jpeg?auto=compress&cs=tinysrgb&w=1600';
+const PRIVACY_HERO_PHOTO = '/uploads/pages/nairobisky.jpg';
 
 const PRIVACY_SECTIONS = [
   {
@@ -61,7 +60,7 @@ export default function PrivacyPage() {
           <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12">
             <aside className="lg:sticky lg:top-28 lg:col-span-4">
               <div className="glass-card rounded-2xl p-7">
-                <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#8A5E00]">
+                <h2 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#2b304e]">
                   Sections
                 </h2>
                 <nav aria-label="Privacy policy index" className="mt-4 flex flex-col gap-2">
@@ -69,7 +68,7 @@ export default function PrivacyPage() {
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className="rounded-lg px-3 py-2 text-sm text-[#141619] transition-colors hover:bg-[#FEF8DB] hover:text-[#8A5E00]"
+                      className="rounded-lg px-3 py-2 text-sm text-[#2b304e] transition-colors hover:bg-[#FEF8DB] hover:text-[#2b304e]"
                     >
                       {sec.title}
                     </a>
@@ -93,7 +92,7 @@ export default function PrivacyPage() {
                     id={sec.id}
                     className="glass-card scroll-mt-28 rounded-2xl p-8"
                   >
-                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#141619]">
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                       {sec.title}
                     </h2>
                     <p className="mt-3 text-base leading-relaxed text-zinc-700">{sec.body}</p>

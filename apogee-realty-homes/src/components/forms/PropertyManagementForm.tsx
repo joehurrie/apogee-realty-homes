@@ -230,7 +230,7 @@ export function PropertyManagementForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="btn-gleam inline-flex w-full items-center justify-center rounded-full bg-[#F5C400] px-7 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0C0E] transition-all hover:bg-[#FFD426] gleam-shadow disabled:opacity-60 sm:w-auto"
+        className="btn-gleam inline-flex w-full items-center justify-center rounded-full bg-[#F5C400] px-7 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#2b304e] transition-all hover:bg-[#FFD426] gleam-shadow disabled:opacity-60 sm:w-auto"
       >
         {submitting ? 'Submitting Enquiry...' : 'Request Management Terms'}
       </button>

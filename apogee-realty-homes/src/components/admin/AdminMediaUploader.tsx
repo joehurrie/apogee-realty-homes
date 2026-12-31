@@ -270,7 +270,7 @@ export function AdminMediaUploader({
     <div className="space-y-5 border border-zinc-200 bg-[#F9F8F6] p-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-display text-xs font-medium uppercase tracking-[0.2em] text-[#0a0a0a]">
+          <h3 className="font-display text-xs font-medium uppercase tracking-[0.2em] text-[#2b304e]">
             Property Media & Mandatory SEO Labels
           </h3>
           <p className="mt-1 text-xs text-zinc-600">
@@ -279,7 +279,7 @@ export function AdminMediaUploader({
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 bg-[#0a0a0a] px-4 py-2.5 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-zinc-800">
+        <label className="inline-flex cursor-pointer items-center gap-2 bg-[#2b304e] px-4 py-2.5 font-display text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-zinc-800">
           <Upload className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{uploading ? 'Optimizing & Uploading...' : 'Upload Images / Video'}</span>
           <input
@@ -316,7 +316,7 @@ export function AdminMediaUploader({
             id="ext-media-type"
             value={externalType}
             onChange={(e) => setExternalType(e.target.value as MediaKind)}
-            className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-2 text-xs text-[#0a0a0a]"
+            className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-2 text-xs text-[#2b304e]"
           >
             <option value="image">Image</option>
             <option value="video">Video Tour</option>
@@ -336,7 +336,7 @@ export function AdminMediaUploader({
             value={externalUrl}
             onChange={(e) => setExternalUrl(e.target.value)}
             placeholder="https://..."
-            className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#0a0a0a]"
+            className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#2b304e]"
           />
         </div>
 
@@ -354,7 +354,7 @@ export function AdminMediaUploader({
               value={externalThumbnailUrl}
               onChange={(e) => setExternalThumbnailUrl(e.target.value)}
               placeholder="https://... (optional)"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#2b304e]"
             />
           </div>
         )}
@@ -364,7 +364,7 @@ export function AdminMediaUploader({
             type="button"
             onClick={handleAddExternalUrl}
             disabled={!externalUrl.trim()}
-            className="inline-flex w-full items-center justify-center gap-1.5 border border-[#0a0a0a] px-3 py-2 font-display text-[10px] font-medium uppercase tracking-[0.16em] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white disabled:opacity-40"
+            className="inline-flex w-full items-center justify-center gap-1.5 border border-[#2b304e] px-3 py-2 font-display text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b304e] hover:bg-[#2b304e] hover:text-white disabled:opacity-40"
           >
             <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Add URL</span>
@@ -429,8 +429,8 @@ export function AdminMediaUploader({
                           onClick={() => setAsCover(idx)}
                           className={`inline-flex items-center gap-1 border px-2 py-1 text-[10px] uppercase tracking-wider ${
                             item.isCover
-                              ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                              : 'border-zinc-300 text-zinc-700 hover:border-[#0a0a0a]'
+                              ? 'border-[#2b304e] bg-[#2b304e] text-white'
+                              : 'border-zinc-300 text-zinc-700 hover:border-[#2b304e]'
                           }`}
                         >
                           <Star className="h-3 w-3" aria-hidden="true" />
@@ -442,7 +442,7 @@ export function AdminMediaUploader({
                         onClick={() => moveItem(idx, -1)}
                         disabled={idx === 0}
                         aria-label="Move media up"
-                        className="border border-zinc-300 p-1 text-zinc-600 hover:border-[#0a0a0a] disabled:opacity-30"
+                        className="border border-zinc-300 p-1 text-zinc-600 hover:border-[#2b304e] disabled:opacity-30"
                       >
                         <ArrowUp className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -451,7 +451,7 @@ export function AdminMediaUploader({
                         onClick={() => moveItem(idx, 1)}
                         disabled={idx === media.length - 1}
                         aria-label="Move media down"
-                        className="border border-zinc-300 p-1 text-zinc-600 hover:border-[#0a0a0a] disabled:opacity-30"
+                        className="border border-zinc-300 p-1 text-zinc-600 hover:border-[#2b304e] disabled:opacity-30"
                       >
                         <ArrowDown className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -481,7 +481,7 @@ export function AdminMediaUploader({
                       <button
                         type="button"
                         onClick={() => autofillItemSeo(idx)}
-                        className="inline-flex items-center gap-1.5 border border-zinc-300 bg-[#F9F8F6] px-3 py-1 text-[11px] font-medium text-[#0a0a0a] transition-colors hover:border-[#0a0a0a]"
+                        className="inline-flex items-center gap-1.5 border border-zinc-300 bg-[#F9F8F6] px-3 py-1 text-[11px] font-medium text-[#2b304e] transition-colors hover:border-[#2b304e]"
                       >
                         <Sparkles className="h-3 w-3" aria-hidden="true" />
                         <span>Auto-fill SEO suggestions from property details</span>
@@ -501,7 +501,7 @@ export function AdminMediaUploader({
                           type="text"
                           value={item.alt_text}
                           onChange={(e) => updateItem(idx, { alt_text: e.target.value })}
-                          className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#0a0a0a]"
+                          className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#2b304e]"
                         />
                         {seoCheck.errors.alt_text && (
                           <p className="mt-1 text-[11px] text-red-700">
@@ -522,7 +522,7 @@ export function AdminMediaUploader({
                           type="text"
                           value={item.seo_title}
                           onChange={(e) => updateItem(idx, { seo_title: e.target.value })}
-                          className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#0a0a0a]"
+                          className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#2b304e]"
                         />
                         {seoCheck.errors.seo_title && (
                           <p className="mt-1 text-[11px] text-red-700">
@@ -546,7 +546,7 @@ export function AdminMediaUploader({
                         onChange={(e) =>
                           updateItem(idx, { seo_description: e.target.value })
                         }
-                        className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#0a0a0a]"
+                        className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#2b304e]"
                       />
                       {seoCheck.errors.seo_description && (
                         <p className="mt-1 text-[11px] text-red-700">
@@ -574,7 +574,7 @@ export function AdminMediaUploader({
                               .filter(Boolean),
                           })
                         }
-                        className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#0a0a0a]"
+                        className="w-full border border-zinc-300 bg-[#F9F8F6] px-2.5 py-1.5 text-xs text-[#2b304e]"
                       />
                       {seoCheck.errors.seo_keywords && (
                         <p className="mt-1 text-[11px] text-red-700">

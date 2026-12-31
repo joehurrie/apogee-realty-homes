@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react';
+﻿import type { SVGProps } from 'react';
 
 export function HouseMarkIcon({ className = 'h-6 w-6', ...props }: SVGProps<SVGSVGElement>) {
   return (
@@ -89,7 +89,7 @@ export function BlueprintHouseIcon({
       />
       <path
         d="M23.5 18V23M21 20.5H26"
-        stroke="#8A5E00"
+        stroke="#2b304e"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -128,7 +128,7 @@ export function House3DAccent({ className = '' }: { className?: string }) {
       {/* Chimney */}
       <path
         d="M72 24L84 18V38L72 44V24Z"
-        fill="#141619"
+        fill="#2b304e"
       />
       <path
         d="M64 20L76 14L84 18L72 24L64 20Z"
@@ -147,17 +147,17 @@ export function House3DAccent({ className = '' }: { className?: string }) {
       {/* Left front bright yellow roof plane */}
       <path
         d="M8 46L48 16L84 42L80 48L48 25L12 52L8 46Z"
-        fill="#141619"
+        fill="#2b304e"
       />
       {/* Right extruded dark roof pitch for crisp 3D separation */}
       <path
         d="M48 16L68 8L104 34L84 42L48 16Z"
-        fill="#0B0C0E"
+        fill="#2b304e"
       />
       {/* Architectural Door */}
       <path
         d="M42 62C42 59.8 43.8 58 46 58H50C52.2 58 54 59.8 54 62V89L42 86V62Z"
-        fill="#141619"
+        fill="#2b304e"
       />
       {/* Gold glowing window panes */}
       <rect x="24" y="54" width="12" height="14" rx="2" fill="#F5C400" />
@@ -179,7 +179,7 @@ export function ArchitecturalWireframeSvg({ className = '' }: { className?: stri
       {/* Subtle blueprint grid lines */}
       <path
         d="M24 60H456M24 140H456M24 220H456M24 300H456M100 20V320M220 20V320M340 20V320"
-        stroke="#141619"
+        stroke="#2b304e"
         strokeOpacity="0.06"
         strokeWidth="1"
       />
@@ -197,14 +197,14 @@ export function ArchitecturalWireframeSvg({ className = '' }: { className?: stri
       {/* Architectural house elevation wireframe */}
       <path
         d="M64 252V148L178 66L292 148V252"
-        stroke="#141619"
+        stroke="#2b304e"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M178 66L382 148V252"
-        stroke="#141619"
+        stroke="#2b304e"
         strokeOpacity="0.45"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -220,8 +220,8 @@ export function ArchitecturalWireframeSvg({ className = '' }: { className?: stri
         strokeLinejoin="round"
       />
       {/* Courtyard & window geometry */}
-      <rect x="96" y="168" width="52" height="52" rx="6" stroke="#141619" strokeWidth="1.5" />
-      <path d="M122 168V220M96 194H148" stroke="#141619" strokeOpacity="0.35" strokeWidth="1.2" />
+      <rect x="96" y="168" width="52" height="52" rx="6" stroke="#2b304e" strokeWidth="1.5" />
+      <path d="M122 168V220M96 194H148" stroke="#2b304e" strokeOpacity="0.35" strokeWidth="1.2" />
       <rect
         x="178"
         y="164"
@@ -229,7 +229,7 @@ export function ArchitecturalWireframeSvg({ className = '' }: { className?: stri
         height="88"
         rx="4"
         fill="#FFFFFF"
-        stroke="#141619"
+        stroke="#2b304e"
         strokeWidth="1.75"
       />
       <circle cx="216" cy="208" r="3" fill="#F5C400" />
@@ -242,20 +242,20 @@ export function ArchitecturalWireframeSvg({ className = '' }: { className?: stri
         rx="8"
         fill="#FFFFFF"
         fillOpacity="0.88"
-        stroke="#141619"
+        stroke="#2b304e"
         strokeWidth="1.5"
       />
       <path
         d="M286 194H384M286 218H352"
-        stroke="#8A5E00"
+        stroke="#2b304e"
         strokeOpacity="0.65"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
       {/* Plot boundary and compass datum */}
-      <path d="M40 252H440" stroke="#141619" strokeWidth="2" strokeLinecap="round" />
+      <path d="M40 252H440" stroke="#2b304e" strokeWidth="2" strokeLinecap="round" />
       <circle cx="384" cy="92" r="22" stroke="#F5C400" strokeWidth="1.5" fill="#FFFFFF" />
-      <path d="M384 76V108M368 92H400" stroke="#141619" strokeWidth="1.2" />
+      <path d="M384 76V108M368 92H400" stroke="#2b304e" strokeWidth="1.2" />
       <circle cx="384" cy="92" r="4" fill="#F5C400" />
     </svg>
   );

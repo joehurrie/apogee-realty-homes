@@ -3,6 +3,7 @@ export { DropReveal, type DropRevealProps } from './DropReveal';
 export { SlideInReveal, type SlideInRevealProps } from './SlideInReveal';
 export { SplitReveal, type SplitRevealProps } from './SplitReveal';
 export { FadeUp, type FadeUpProps } from './FadeUp';
+export { ScrollColorHeading, type ScrollColorHeadingProps } from './ScrollColorHeading';
 export { ParallaxImage, type ParallaxImageProps } from './ParallaxImage';
 export { RotateReveal, type RotateRevealProps } from './RotateReveal';
 export { PageHero, type PageHeroProps } from './PageHero';

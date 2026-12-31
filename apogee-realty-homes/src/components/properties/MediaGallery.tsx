@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Film, Image as ImageIcon, Play } from 'lucide-react';
@@ -72,7 +72,7 @@ export function MediaGallery({ media, propertyTitle }: MediaGalleryProps) {
                 type="button"
                 onClick={goToPrevious}
                 aria-label="Previous media item"
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-[#141619] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F5C400] hover:text-[#0B0C0E]"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-[#2b304e] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F5C400] hover:text-[#2b304e]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -80,22 +80,22 @@ export function MediaGallery({ media, propertyTitle }: MediaGalleryProps) {
                 type="button"
                 onClick={goToNext}
                 aria-label="Next media item"
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-[#141619] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F5C400] hover:text-[#0B0C0E]"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-full bg-white/95 p-2.5 text-[#2b304e] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F5C400] hover:text-[#2b304e]"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </>
           )}
 
-          <div className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#141619] shadow-sm backdrop-blur-sm">
+          <div className="pointer-events-none absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2b304e] shadow-sm backdrop-blur-sm">
             {activeItem.mediaType === 'video' ? (
               <>
-                <Film className="h-3.5 w-3.5 text-[#8A5E00]" aria-hidden="true" />
+                <Film className="h-3.5 w-3.5 text-[#2b304e]" aria-hidden="true" />
                 <span>Video Tour</span>
               </>
             ) : (
               <>
-                <ImageIcon className="h-3.5 w-3.5 text-[#8A5E00]" aria-hidden="true" />
+                <ImageIcon className="h-3.5 w-3.5 text-[#2b304e]" aria-hidden="true" />
                 <span>
                   Photo {activeIndex + 1} of {orderedMedia.length}
                 </span>
@@ -105,7 +105,7 @@ export function MediaGallery({ media, propertyTitle }: MediaGalleryProps) {
         </DropReveal>
 
         <figcaption className="pt-4">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#8A5E00]">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#2b304e]">
             {activeItem.seo_title}
           </p>
           <p className="mt-1 text-sm font-light leading-relaxed text-zinc-600">
@@ -156,7 +156,7 @@ export function MediaGallery({ media, propertyTitle }: MediaGalleryProps) {
 
                 {item.mediaType === 'video' && (
                   <span className="absolute inset-0 flex items-center justify-center bg-black/30 text-white">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5C400] text-[#0B0C0E]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5C400] text-[#2b304e]">
                       <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                     </span>
                   </span>

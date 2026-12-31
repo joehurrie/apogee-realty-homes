@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { ChevronDown, RotateCcw, Search } from 'lucide-react';
@@ -97,9 +97,9 @@ export function FilterBar({
     <section aria-label="Search and filter properties" className="relative">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         {/* Minimal "Search" + Dropdown Toggle Bar */}
-        <div className="flex w-full max-w-xl items-center justify-between gap-2 rounded-full border border-zinc-200 bg-white py-1.5 pl-5 pr-1.5 shadow-[0_12px_36px_-16px_rgba(20,22,25,0.12)] transition-colors focus-within:border-[#F5C400]">
+        <div className="flex w-full max-w-xl items-center justify-between gap-2 rounded-full border border-zinc-200 bg-white py-1.5 pl-5 pr-1.5 shadow-[0_12px_36px_-16px_rgba(43, 48, 78,0.12)] transition-colors focus-within:border-[#F5C400]">
           <div className="flex flex-1 items-center gap-3">
-            <Search className="h-4 w-4 shrink-0 text-[#8A5E00]" aria-hidden="true" />
+            <Search className="h-4 w-4 shrink-0 text-[#2b304e]" aria-hidden="true" />
             <label htmlFor="filter-search" className="sr-only">
               Search
             </label>
@@ -109,7 +109,7 @@ export function FilterBar({
               value={filters.search ?? ''}
               onChange={(e) => onChange({ ...filters, search: e.target.value })}
               placeholder="Search"
-              className="w-full bg-transparent py-2 text-sm text-[#141619] placeholder:font-medium placeholder:text-[#141619] focus:outline-none"
+              className="w-full bg-transparent py-2 text-sm text-[#2b304e] placeholder:font-medium placeholder:text-[#2b304e] focus:outline-none"
             />
           </div>
 
@@ -121,8 +121,8 @@ export function FilterBar({
             aria-label="Toggle property filters"
             className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
               expanded
-                ? 'bg-[#141619] text-[#F5C400]'
-                : 'bg-[#F5C400] text-[#0B0C0E] hover:bg-[#FFD426]'
+                ? 'bg-[#2b304e] text-[#F5C400]'
+                : 'bg-[#F5C400] text-[#2b304e] hover:bg-[#FFD426]'
             }`}
           >
             <ChevronDown
@@ -132,7 +132,7 @@ export function FilterBar({
               aria-hidden="true"
             />
             {activeFilterCount > 0 && (
-              <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#141619] px-1 text-[9px] font-semibold text-[#F5C400]">
+              <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2b304e] px-1 text-[9px] font-semibold text-[#F5C400]">
                 {activeFilterCount}
               </span>
             )}
@@ -148,7 +148,7 @@ export function FilterBar({
       {expanded && (
         <div
           id="catalog-filter-dropdown"
-          className="mt-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(20,22,25,0.14)] sm:p-8"
+          className="mt-4 rounded-2xl border border-zinc-200 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(43, 48, 78,0.14)] sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-100 pb-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -164,8 +164,8 @@ export function FilterBar({
                     aria-pressed={active}
                     className={`rounded-full px-4 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                       active
-                        ? 'bg-[#F5C400] text-[#0B0C0E]'
-                        : 'bg-zinc-100 text-zinc-700 hover:bg-[#FEF8DB] hover:text-[#141619]'
+                        ? 'bg-[#F5C400] text-[#2b304e]'
+                        : 'bg-zinc-100 text-zinc-700 hover:bg-[#FEF8DB] hover:text-[#2b304e]'
                     }`}
                   >
                     {label}
@@ -177,7 +177,7 @@ export function FilterBar({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-2 font-display text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-600 transition-colors hover:text-[#8A5E00]"
+              className="inline-flex items-center gap-2 font-display text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-600 transition-colors hover:text-[#2b304e]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset Filters</span>
@@ -196,7 +196,7 @@ export function FilterBar({
                 id="filter-location"
                 value={filters.location ?? 'ALL'}
                 onChange={(e) => onChange({ ...filters, location: e.target.value })}
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="ALL">All Nairobi Neighborhoods</option>
                 {NAIROBI_LOCATIONS.map((loc) => (
@@ -223,7 +223,7 @@ export function FilterBar({
                     budgetBand: e.target.value === 'ALL' ? undefined : e.target.value,
                   })
                 }
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="ALL">Any Budget</option>
                 {activeBudgetOptions.map((band) => (
@@ -250,7 +250,7 @@ export function FilterBar({
                     propertyType: e.target.value as PropertyType | 'ALL',
                   })
                 }
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="ALL">All Property Types</option>
                 {PROPERTY_TYPES.map((type) => (
@@ -277,7 +277,7 @@ export function FilterBar({
                     bedrooms: e.target.value as BedroomOption | 'ALL',
                   })
                 }
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="ALL">Any Bedrooms</option>
                 {BEDROOM_OPTIONS.map((opt) => (
@@ -304,7 +304,7 @@ export function FilterBar({
                     status: e.target.value as PropertyStatus | 'ALL',
                   })
                 }
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="ALL">All Statuses</option>
                 {(Object.keys(PROPERTY_STATUS_LABELS) as PropertyStatus[]).map((status) => (
@@ -331,7 +331,7 @@ export function FilterBar({
                     sortBy: e.target.value as PropertySortOption,
                   })
                 }
-                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
+                className="w-full border-0 border-b border-zinc-200 bg-transparent py-2.5 text-sm text-[#2b304e] focus:border-[#F5C400] focus:outline-none"
               >
                 <option value="newest">Newest</option>
                 <option value="price_asc">Price (Low–High)</option>
@@ -354,7 +354,7 @@ export function FilterBar({
                   aria-pressed={active}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-[#F5C400] text-[#0B0C0E]'
+                      ? 'bg-[#F5C400] text-[#2b304e]'
                       : 'bg-zinc-100 text-zinc-700 hover:bg-[#FEF8DB]'
                   }`}
                 >

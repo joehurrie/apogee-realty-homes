@@ -18,8 +18,7 @@ export interface BookViewingWorkbenchProps {
   properties: Property[];
 }
 
-const FALLBACK_VIEWING_PHOTO =
-  'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200';
+const FALLBACK_VIEWING_PHOTO = '/uploads/pages/houseinside1.jpg';
 
 /**
  * 50/50 split viewing workbench coupling a live sticky frosted-glass property preview
@@ -62,25 +61,25 @@ export function BookViewingWorkbench({ properties }: BookViewingWorkbenchProps) 
             </div>
 
             <div className="p-4 sm:p-5">
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8A5E00]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2b304e]">
                 <MapPin className="h-3.5 w-3.5 text-[#F5C400]" aria-hidden="true" />
                 <span>
                   {selectedProperty.location}, {selectedProperty.region}
                 </span>
               </p>
 
-              <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-[#141619]">
+              <h2 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-[#2b304e]">
                 {selectedProperty.title}
               </h2>
 
-              <p className="mt-2 font-heading text-xl font-medium text-[#141619]">
+              <p className="mt-2 font-heading text-xl font-medium text-[#2b304e]">
                 {formatKesPrice(selectedProperty.priceKes, selectedProperty.listingType)}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-zinc-200 pt-4 text-xs text-zinc-600">
                 {selectedProperty.bedrooms !== 'N/A' && (
                   <span className="inline-flex items-center gap-1.5">
-                    <BedDouble className="h-3.5 w-3.5 text-[#8A5E00]" aria-hidden="true" />
+                    <BedDouble className="h-3.5 w-3.5 text-[#2b304e]" aria-hidden="true" />
                     <span>
                       {selectedProperty.bedrooms === 'Studio'
                         ? 'Studio'
@@ -89,7 +88,7 @@ export function BookViewingWorkbench({ properties }: BookViewingWorkbenchProps) 
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1.5">
-                  <Maximize2 className="h-3.5 w-3.5 text-[#8A5E00]" aria-hidden="true" />
+                  <Maximize2 className="h-3.5 w-3.5 text-[#2b304e]" aria-hidden="true" />
                   <span>{selectedProperty.areaLabel}</span>
                 </span>
               </div>
@@ -118,10 +117,10 @@ export function BookViewingWorkbench({ properties }: BookViewingWorkbenchProps) 
             </div>
 
             <div className="p-5 sm:p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5C400] text-[#0B0C0E]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5C400] text-[#2b304e]">
                 <KeyHomeIcon className="h-5 w-5" />
               </span>
-              <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-[#141619]">
+              <h2 className="mt-4 font-heading text-2xl font-semibold tracking-tight text-[#2b304e]">
                 Select a listing to preview details
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
@@ -141,7 +140,7 @@ export function BookViewingWorkbench({ properties }: BookViewingWorkbenchProps) 
       {/* Right Interactive Booking Form */}
       <div className="glass-card rounded-2xl p-7 sm:p-12 lg:col-span-7">
         <div className="mb-8 border-b border-zinc-100 pb-6">
-          <h2 className="font-heading text-2xl font-semibold tracking-tight text-[#141619]">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-[#2b304e]">
             Viewing Request Details
           </h2>
           <p className="mt-1.5 text-sm text-zinc-600">

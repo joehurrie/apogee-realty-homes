@@ -12,8 +12,7 @@ import {
 // Target launch date: 30 days from Dec 4, 2026
 const LAUNCH_DATE_MS = new Date('2027-01-03T16:50:00+03:00').getTime();
 
-const HERO_BG_URL =
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80&fm=webp';
+const HERO_BG_URL = '/uploads/pages/apartmentforest.jpg';
 
 function subscribeEverySecond(callback: () => void): () => void {
   const interval = window.setInterval(callback, 1000);
@@ -116,7 +115,7 @@ export default function MaintenancePage() {
             href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-white/40 bg-black/40 px-6 py-3 font-display text-xs uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#0a0a0a]"
+            className="border border-white/40 bg-black/40 px-6 py-3 font-display text-xs uppercase tracking-[0.2em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#2b304e]"
           >
             WhatsApp {APOGEE_PHONE_DISPLAY}
           </a>

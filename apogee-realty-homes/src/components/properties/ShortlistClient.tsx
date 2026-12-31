@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useMemo } from 'react';
 import Link from 'next/link';
@@ -44,7 +44,7 @@ export function ShortlistClient({
   if (savedProperties.length === 0) {
     return (
       <div className="bg-white py-12 text-center">
-        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-[#8A5E00]">
+        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.24em] text-[#2b304e]">
           0 of 3 Saved
         </p>
         <p className="mx-auto mt-4 max-w-xl text-base font-light leading-relaxed text-zinc-700">
@@ -75,7 +75,7 @@ export function ShortlistClient({
     {
       label: 'Price/Rent',
       render: (p) => (
-        <span className="font-serif text-lg font-normal text-[#0a0a0a]">
+        <span className="font-serif text-lg font-normal text-[#2b304e]">
           {formatKesPrice(p.priceKes, p.listingType)}
         </span>
       ),
@@ -125,7 +125,7 @@ export function ShortlistClient({
     <div className="space-y-8">
       <div className="flex flex-col items-start justify-between gap-4 border-b border-zinc-100 pb-6 sm:flex-row sm:items-center">
         <div>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E00]">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#2b304e]">
             {savedProperties.length} of 3 Properties Shortlisted
           </p>
           <p className="mt-1 text-xs font-light text-zinc-500">
@@ -161,7 +161,7 @@ export function ShortlistClient({
             <tr className="border-b border-zinc-200">
               <th
                 scope="col"
-                className="w-48 p-5 align-top font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A5E00]"
+                className="w-48 p-5 align-top font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2b304e]"
               >
                 Specification
               </th>
@@ -193,7 +193,7 @@ export function ShortlistClient({
                           type="button"
                           onClick={() => removeItem(property.slug)}
                           aria-label={`Remove ${property.title} from shortlist`}
-                          className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#141619] shadow-sm transition-colors hover:bg-[#F5C400]"
+                          className="absolute right-2.5 top-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-[#2b304e] shadow-sm transition-colors hover:bg-[#F5C400]"
                         >
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -201,7 +201,7 @@ export function ShortlistClient({
 
                       <Link
                         href={`/properties/${property.slug}`}
-                        className="block font-heading text-lg font-semibold leading-snug text-[#141619] hover:text-[#8A5E00]"
+                        className="block font-heading text-lg font-semibold leading-snug text-[#2b304e] hover:text-[#2b304e]"
                       >
                         {property.title}
                       </Link>
@@ -235,7 +235,7 @@ export function ShortlistClient({
             <tr className="bg-[#FEF8DB]/55">
               <th
                 scope="row"
-                className="px-5 py-5 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A5E00]"
+                className="px-5 py-5 font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2b304e]"
               >
                 Next Step
               </th>

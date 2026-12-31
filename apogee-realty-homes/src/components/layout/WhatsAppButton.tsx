@@ -35,19 +35,15 @@ export function WhatsAppButton() {
       aria-label="Message Apogee Realty Homes on WhatsApp"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`btn-gleam fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#F5C400] bg-[#F5C400] text-[#0B0C0E] shadow-[0_14px_34px_rgba(20,22,25,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFD426] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] focus-visible:ring-offset-2 sm:h-11 sm:w-auto sm:gap-2.5 sm:px-4 ${
+      className={`btn-white fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full shadow-[0_14px_34px_rgba(43,48,78,0.22)] transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] focus-visible:ring-offset-2 sm:h-11 sm:w-auto sm:gap-2.5 sm:px-5 ${
         visible
           ? 'translate-y-0 opacity-100 pointer-events-auto'
           : 'translate-y-4 opacity-0 pointer-events-none'
       }`}
     >
-      <span
-        aria-hidden="true"
-        className="absolute right-1.5 top-1.5 inline-flex h-2 w-2 rounded-full bg-emerald-600 ring-2 ring-[#F5C400] sm:static sm:ring-0"
-      />
-      <MessageCircle className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
-      <span className="hidden font-display text-[11px] font-semibold uppercase tracking-[0.12em] sm:inline">
-        WhatsApp
+      <MessageCircle className="h-5 w-5 shrink-0 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+      <span className="hidden font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2b304e] sm:inline">
+        Chat on WhatsApp
       </span>
     </a>
   );

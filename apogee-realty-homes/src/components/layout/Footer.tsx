@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { HouseMarkIcon } from '@/components/ui/HouseMotifs';
+import { FooterNewsletterForm } from './FooterNewsletterForm';
 import {
   APOGEE_EMAIL,
   APOGEE_LOCATIONS_DISPLAY,
@@ -30,22 +30,20 @@ const COMPANY_LINKS = [
  */
 export function Footer() {
   return (
-    <footer className="relative mt-auto border-t-4 border-[#F5C400] bg-[#111316] text-white">
-      {/* Centered architectural house emblem notch inspired by reference/home.jpg */}
-      <div className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2">
-        <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-[#F5C400] bg-[#111316] text-[#F5C400] shadow-lg">
-          <HouseMarkIcon className="h-6 w-6" />
-        </span>
-      </div>
-
+    <footer className="relative mt-auto border-t-4 border-[#F5C400] bg-[#2b304e] text-white">
       <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-16 sm:px-8 lg:px-12 lg:pb-14 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2.5 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+              className="group inline-flex items-center gap-3 font-heading text-2xl font-semibold tracking-tight text-white sm:text-3xl"
             >
-              <HouseMarkIcon className="h-7 w-7 text-[#F5C400] transition-transform duration-300 group-hover:-rotate-6" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo-light.png"
+                alt="Apogee Realty Homes"
+                className="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
               <span>Apogee Realty Homes</span>
             </Link>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-zinc-300">
@@ -56,6 +54,7 @@ export function Footer() {
               <p>{APOGEE_LOCATIONS_DISPLAY}</p>
               <p>{APOGEE_WORKING_HOURS}</p>
             </div>
+            <FooterNewsletterForm />
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
@@ -122,7 +121,7 @@ export function Footer() {
                     href={buildWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-gleam inline-flex rounded-full bg-[#F5C400] px-5 py-2.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B0C0E] transition-colors duration-200 hover:bg-[#FFD426]"
+                    className="btn-gleam inline-flex rounded-full bg-[#F5C400] px-5 py-2.5 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2b304e] transition-colors duration-200 hover:bg-[#FFD426]"
                   >
                     Message on WhatsApp
                   </a>

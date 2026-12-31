@@ -17,10 +17,8 @@ export const metadata: Metadata = {
   ],
 };
 
-const SHORTLIST_HERO_PHOTO =
-  'https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1800';
-const TOUR_STRIP_PHOTO =
-  'https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1400';
+const SHORTLIST_HERO_PHOTO = '/uploads/pages/homeowner1.jpg';
+const TOUR_STRIP_PHOTO = '/uploads/pages/apartmentforest.jpg';
 
 async function ShortlistLoader() {
   const properties = await getProperties();
@@ -42,7 +40,7 @@ export default function ShortlistPage() {
         actions={
           <Link
             href="/properties"
-            className="btn-gleam inline-flex items-center gap-2 rounded-full bg-[#0B0C0E] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#F5C400] transition-transform hover:-translate-y-0.5"
+            className="btn-gleam inline-flex items-center gap-2 rounded-full bg-[#2b304e] px-6 py-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#F5C400] transition-transform hover:-translate-y-0.5"
           >
             <span>Browse More Homes</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -77,7 +75,7 @@ export default function ShortlistPage() {
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="glass-card flex flex-col items-start justify-between gap-8 rounded-3xl p-8 sm:flex-row sm:items-center sm:p-12">
             <div>
-              <h2 className="font-heading text-2xl font-bold text-[#141619] sm:text-3xl">
+              <h2 className="font-heading text-2xl font-bold text-[#2b304e] sm:text-3xl">
                 Coordinate a multi-property inspection route.
               </h2>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-zinc-700 sm:text-base">

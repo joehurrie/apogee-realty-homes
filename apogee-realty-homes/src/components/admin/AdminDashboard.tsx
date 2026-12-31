@@ -253,40 +253,48 @@ export function AdminDashboard({
     storageBudget.warningLevel === 'critical'
       ? 'bg-red-700'
       : storageBudget.warningLevel === 'warning'
-        ? 'bg-amber-600'
+        ? 'bg-[#F5C400]'
         : 'bg-emerald-700';
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6] text-[#0a0a0a]">
-      <header className="border-b border-zinc-200 bg-white">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#2b304e]">
+      <header className="border-b-4 border-[#F5C400] bg-[#2b304e] text-white">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
-          <div>
-            <p className="font-display text-[10px] uppercase tracking-[0.25em] text-zinc-500">
-              Internal Portal
-            </p>
-            <h1 className="font-serif text-2xl font-normal text-[#0a0a0a]">
-              Apogee Realty Homes Admin
-            </h1>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-light.png"
+              alt="Apogee Realty Homes"
+              className="h-9 w-auto object-contain"
+            />
+            <div>
+              <p className="font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#F5C400]">
+                Admin Portal
+              </p>
+              <h1 className="font-heading text-lg font-semibold tracking-tight text-white sm:text-xl">
+                Apogee Realty Homes
+              </h1>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {databaseConfigured && (
               <button
                 type="button"
                 onClick={handleInitAndSeedDb}
                 disabled={initializingDb}
-                className="inline-flex items-center gap-2 border border-zinc-300 bg-[#F9F8F6] px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-[#0a0a0a] hover:border-[#0a0a0a] disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#F5C400] hover:text-[#F5C400] disabled:opacity-50"
               >
                 <Database className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
-                  {initializingDb ? 'Syncing DB...' : 'Init / Seed Neon DB'}
+                  {initializingDb ? 'Syncing DB...' : 'Init / Seed DB'}
                 </span>
               </button>
             )}
 
             <Link
               href="/properties"
-              className="inline-flex items-center gap-1.5 border border-zinc-300 px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-[#0a0a0a] hover:border-[#0a0a0a]"
+              className="btn-white inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em]"
             >
               <span>View Catalog</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -295,7 +303,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 bg-[#0a0a0a] px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-white hover:bg-zinc-800"
+              className="btn-yellow inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.14em]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sign Out</span>
@@ -308,7 +316,7 @@ export function AdminDashboard({
         {!databaseConfigured && (
           <div
             role="alert"
-            className="border border-amber-700/30 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950"
+            className="rounded-2xl border border-[#F5C400]/60 bg-[#FEF8DB] p-4 text-xs leading-relaxed text-[#2b304e]"
           >
             <strong>Database not connected:</strong> <code>DATABASE_URL</code> is not set
             in your environment. Read previews show sample listings, while creating,
@@ -319,36 +327,36 @@ export function AdminDashboard({
 
         {/* Storage Budget & Stats Strip */}
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="border border-zinc-200 bg-white p-5 lg:col-span-6">
+          <div className="rounded-2xl border border-[#2b304e]/12 bg-white p-6 shadow-sm lg:col-span-6">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <HardDrive className="h-4 w-4 text-zinc-600" aria-hidden="true" />
-                <span className="font-display text-[11px] font-medium uppercase tracking-[0.18em]">
+                <HardDrive className="h-4 w-4 text-[#2b304e]" aria-hidden="true" />
+                <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b304e]">
                   Media Storage Budget (2.0 GB Limit)
                 </span>
               </div>
-              <span className="text-xs font-medium text-zinc-700">
+              <span className="text-xs font-semibold text-[#2b304e]">
                 {storageBudget.formattedUsed} / {storageBudget.formattedBudget} (
                 {storageBudget.usagePercent}%)
               </span>
             </div>
-            <div className="mt-3 h-2 w-full overflow-hidden bg-zinc-200">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F5F6F8]">
               <div
-                className={`h-full transition-all duration-300 ${budgetBarColor}`}
+                className={`h-full rounded-full transition-all duration-300 ${budgetBarColor}`}
                 style={{ width: `${Math.max(2, storageBudget.usagePercent)}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-zinc-500">
+            <p className="mt-2.5 text-xs text-zinc-500">
               {storageBudget.formattedRemaining} remaining. Uploaded images are converted to
               WebP to conserve budget.
             </p>
           </div>
 
-          <div className="border border-zinc-200 bg-white p-5 lg:col-span-3">
-            <p className="font-display text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+          <div className="rounded-2xl border border-[#2b304e]/12 bg-white p-6 shadow-sm lg:col-span-3">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b304e]/70">
               Published Listings
             </p>
-            <p className="mt-2 font-serif text-3xl font-light text-[#0a0a0a]">
+            <p className="mt-2 font-heading text-3xl font-bold text-[#2b304e]">
               {properties.length}
             </p>
             <p className="mt-1 text-xs text-zinc-500">
@@ -357,11 +365,11 @@ export function AdminDashboard({
             </p>
           </div>
 
-          <div className="border border-zinc-200 bg-white p-5 lg:col-span-3">
-            <p className="font-display text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-              Client Leads & Inquiries
+          <div className="rounded-2xl border border-[#2b304e]/12 bg-white p-6 shadow-sm lg:col-span-3">
+            <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b304e]/70">
+              Client Leads &amp; Inquiries
             </p>
-            <p className="mt-2 font-serif text-3xl font-light text-[#0a0a0a]">
+            <p className="mt-2 font-heading text-3xl font-bold text-[#2b304e]">
               {leads.length}
             </p>
             <p className="mt-1 text-xs text-zinc-500">
@@ -390,15 +398,15 @@ export function AdminDashboard({
         )}
 
         {/* Section Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2b304e]/15 pb-4">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setActiveTab('listings')}
-              className={`border px-5 py-2.5 font-display text-xs uppercase tracking-[0.18em] transition-colors ${
+              className={`rounded-full px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                 activeTab === 'listings'
-                  ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                  : 'border-zinc-300 bg-white text-zinc-700 hover:border-[#0a0a0a]'
+                  ? 'btn-blue'
+                  : 'btn-white'
               }`}
             >
               Properties ({properties.length})
@@ -406,10 +414,10 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => setActiveTab('leads')}
-              className={`border px-5 py-2.5 font-display text-xs uppercase tracking-[0.18em] transition-colors ${
+              className={`rounded-full px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                 activeTab === 'leads'
-                  ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                  : 'border-zinc-300 bg-white text-zinc-700 hover:border-[#0a0a0a]'
+                  ? 'btn-blue'
+                  : 'btn-white'
               }`}
             >
               Incoming Leads ({leads.length})
@@ -420,7 +428,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => setIsCreating(true)}
-              className="inline-flex items-center gap-2 bg-[#0a0a0a] px-5 py-2.5 font-display text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-zinc-800"
+              className="btn-yellow inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>New Listing</span>
@@ -442,10 +450,10 @@ export function AdminDashboard({
               />
             )}
 
-            <div className="overflow-x-auto border border-zinc-200 bg-white">
+            <div className="overflow-x-auto rounded-2xl border border-[#2b304e]/12 bg-white shadow-sm">
               <table className="w-full min-w-[900px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-zinc-200 bg-[#F9F8F6] font-display text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                  <tr className="border-b border-[#2b304e]/10 bg-[#F5F6F8] font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#2b304e]/75">
                     <th className="p-4">Property</th>
                     <th className="p-4">Location & Type</th>
                     <th className="p-4">Asking / Rent</th>
@@ -480,7 +488,7 @@ export function AdminDashboard({
                               <Link
                                 href={`/properties/${property.slug}`}
                                 target="_blank"
-                                className="font-medium text-[#0a0a0a] hover:underline"
+                                className="font-medium text-[#2b304e] hover:underline"
                               >
                                 {property.title}
                               </Link>
@@ -493,7 +501,7 @@ export function AdminDashboard({
                         </td>
 
                         <td className="p-4 text-xs text-zinc-700">
-                          <p className="font-medium text-[#0a0a0a]">
+                          <p className="font-medium text-[#2b304e]">
                             {property.location}, {property.region}
                           </p>
                           <p className="text-zinc-500">
@@ -501,7 +509,7 @@ export function AdminDashboard({
                           </p>
                         </td>
 
-                        <td className="p-4 text-xs font-medium text-[#0a0a0a]">
+                        <td className="p-4 text-xs font-medium text-[#2b304e]">
                           {formatKesPrice(property.priceKes, property.listingType)}
                         </td>
 
@@ -517,7 +525,7 @@ export function AdminDashboard({
                                   status: e.target.value as PropertyStatus,
                                 })
                               }
-                              className="border border-zinc-300 bg-[#F9F8F6] px-2 py-1 text-[11px] text-[#0a0a0a] disabled:opacity-50"
+                              className="border border-zinc-300 bg-[#F9F8F6] px-2 py-1 text-[11px] text-[#2b304e] disabled:opacity-50"
                             >
                               {(
                                 Object.keys(PROPERTY_STATUS_LABELS) as PropertyStatus[]
@@ -540,15 +548,15 @@ export function AdminDashboard({
                               })
                             }
                             aria-pressed={property.isFeatured}
-                            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] transition-colors disabled:opacity-50 ${
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] transition-colors disabled:opacity-50 ${
                               property.isFeatured
-                                ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                                : 'border-zinc-300 bg-white text-zinc-600 hover:border-[#0a0a0a]'
+                                ? 'border-[#F5C400] bg-[#F5C400] text-[#2b304e]'
+                                : 'border-[#2b304e]/20 bg-white text-[#2b304e]/75 hover:border-[#2b304e]'
                             }`}
                           >
                             <Star
                               className={`h-3 w-3 ${
-                                property.isFeatured ? 'fill-white' : ''
+                                property.isFeatured ? 'fill-[#2b304e]' : ''
                               }`}
                               aria-hidden="true"
                             />
@@ -564,7 +572,7 @@ export function AdminDashboard({
                                 setIsCreating(false);
                                 setEditingProperty(property);
                               }}
-                              className="inline-flex items-center gap-1 border border-zinc-300 px-3 py-1.5 text-xs text-[#0a0a0a] hover:border-[#0a0a0a]"
+                              className="inline-flex items-center gap-1 border border-zinc-300 px-3 py-1.5 text-xs text-[#2b304e] hover:border-[#2b304e]"
                             >
                               <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Edit</span>
@@ -619,8 +627,8 @@ export function AdminDashboard({
                       onClick={() => setLeadSourceFilter(source)}
                       className={`border px-3.5 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] ${
                         active
-                          ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                          : 'border-zinc-300 bg-[#F9F8F6] text-zinc-700 hover:border-[#0a0a0a]'
+                          ? 'border-[#2b304e] bg-[#2b304e] text-white'
+                          : 'border-zinc-300 bg-[#F9F8F6] text-zinc-700 hover:border-[#2b304e]'
                       }`}
                     >
                       {label}
@@ -633,7 +641,7 @@ export function AdminDashboard({
                 type="button"
                 onClick={exportLeadsCsv}
                 disabled={filteredLeads.length === 0}
-                className="inline-flex items-center gap-2 border border-[#0a0a0a] px-4 py-2 font-display text-[11px] uppercase tracking-[0.18em] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white disabled:opacity-40"
+                className="inline-flex items-center gap-2 border border-[#2b304e] px-4 py-2 font-display text-[11px] uppercase tracking-[0.18em] text-[#2b304e] hover:bg-[#2b304e] hover:text-white disabled:opacity-40"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Export CSV</span>
@@ -654,7 +662,7 @@ export function AdminDashboard({
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="bg-[#0a0a0a] px-2.5 py-0.5 font-display text-[10px] uppercase tracking-[0.18em] text-white">
+                          <span className="bg-[#2b304e] px-2.5 py-0.5 font-display text-[10px] uppercase tracking-[0.18em] text-white">
                             {LEAD_SOURCE_LABELS[lead.source]}
                           </span>
                           <span className="border border-zinc-300 px-2.5 py-0.5 text-xs text-zinc-700">
@@ -665,14 +673,14 @@ export function AdminDashboard({
                           </span>
                         </div>
 
-                        <h3 className="mt-3 font-serif text-2xl font-normal text-[#0a0a0a]">
+                        <h3 className="mt-3 font-serif text-2xl font-normal text-[#2b304e]">
                           {lead.fullName}
                         </h3>
 
                         <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-zinc-700">
                           <a
                             href={`tel:${lead.phone}`}
-                            className="inline-flex items-center gap-1.5 font-medium text-[#0a0a0a] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#2b304e] hover:underline"
                           >
                             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{lead.phone}</span>
@@ -696,7 +704,7 @@ export function AdminDashboard({
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 self-start border border-zinc-300 px-4 py-2 font-display text-[10px] uppercase tracking-[0.18em] text-[#0a0a0a] hover:border-[#0a0a0a]"
+                        className="inline-flex items-center gap-2 self-start border border-zinc-300 px-4 py-2 font-display text-[10px] uppercase tracking-[0.18em] text-[#2b304e] hover:border-[#2b304e]"
                       >
                         <MessageCircle className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                         <span>Follow up on WhatsApp</span>
@@ -707,7 +715,7 @@ export function AdminDashboard({
                       {lead.preferredLocation && (
                         <div>
                           <dt className="text-zinc-500">Location</dt>
-                          <dd className="font-medium text-[#0a0a0a]">
+                          <dd className="font-medium text-[#2b304e]">
                             {lead.preferredLocation}
                           </dd>
                         </div>
@@ -715,7 +723,7 @@ export function AdminDashboard({
                       {lead.budgetRange && (
                         <div>
                           <dt className="text-zinc-500">Budget</dt>
-                          <dd className="font-medium text-[#0a0a0a]">
+                          <dd className="font-medium text-[#2b304e]">
                             {lead.budgetRange}
                           </dd>
                         </div>
@@ -723,7 +731,7 @@ export function AdminDashboard({
                       {lead.preferredDate && (
                         <div>
                           <dt className="text-zinc-500">Preferred Slot</dt>
-                          <dd className="font-medium text-[#0a0a0a]">
+                          <dd className="font-medium text-[#2b304e]">
                             {lead.preferredDate}{' '}
                             {lead.preferredTime ? `· ${lead.preferredTime}` : ''}{' '}
                             {lead.viewingMode ? `(${lead.viewingMode})` : ''}
@@ -733,7 +741,7 @@ export function AdminDashboard({
                       {lead.unitCount && (
                         <div>
                           <dt className="text-zinc-500">Units / Occupancy</dt>
-                          <dd className="font-medium text-[#0a0a0a]">
+                          <dd className="font-medium text-[#2b304e]">
                             {lead.unitCount} units · {lead.occupancyStatus ?? 'N/A'}
                           </dd>
                         </div>

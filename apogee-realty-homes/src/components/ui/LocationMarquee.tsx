@@ -45,12 +45,12 @@ export function LocationMarquee({
 
   const surfaceClasses =
     variant === 'dark'
-      ? 'bg-[#111316] text-zinc-300 border-white/10'
+      ? 'bg-[#2b304e] text-zinc-300 border-white/10'
       : 'bg-white text-zinc-600 border-zinc-200';
 
   const dotClasses = variant === 'dark' ? 'bg-[#F5C400]/75' : 'bg-[#F5C400]';
   const itemHoverClasses =
-    variant === 'dark' ? 'hover:text-[#F5C400]' : 'hover:text-[#A87600]';
+    variant === 'dark' ? 'hover:text-[#F5C400]' : 'hover:text-[#2b304e]';
 
   const renderItem = (loc: string, keyPrefix: string, isDuplicate = false) => (
     <span key={`${keyPrefix}-${loc}`} className="inline-flex items-center gap-8 px-4">
@@ -114,7 +114,7 @@ export function LocationPills({
         <Link
           key={loc}
           href={`/properties?location=${encodeURIComponent(loc)}`}
-          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 font-display text-xs font-medium text-[#141619] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C400] hover:bg-[#FEF8DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+          className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-4 py-2 font-display text-xs font-medium text-[#2b304e] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5C400] hover:bg-[#FEF8DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#F5C400]" />
           <span>{loc}</span>

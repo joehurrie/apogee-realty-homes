@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import {
   ALL_BUDGET_BANDS,
   RENT_BUDGET_BANDS,
@@ -20,13 +20,14 @@ export interface HomeSearchBarProps {
 }
 
 /**
- * Compact minimal search trigger positioned bottom-left.
- * When triggered, reveals a clean single-column frosted filter drawer extending to the right
- * instead of expanding upward over hero headings.
+ * Responsive Search Bar:
+ * - Desktop (`lg+`): stretched cleanly across the full row with all controls + Search button.
+ * - Mobile (`< lg`): collapsed into a compact trigger pill for minimalism, expanding vertically on tap.
  */
 export function HomeSearchBar({ variant = 'glass' }: HomeSearchBarProps) {
   const router = useRouter();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const containerRef = useRef<HTMLFormElement | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [keyword, setKeyword] = useState('');
   const [listingType, setListingType] = useState<ListingType | 'ALL'>('ALL');
   const [location, setLocation] = useState('ALL');
@@ -40,6 +41,20 @@ export function HomeSearchBar({ variant = 'glass' }: HomeSearchBarProps) {
       : listingType === 'rent'
         ? RENT_BUDGET_BANDS
         : ALL_BUDGET_BANDS;
+
+  useEffect(() => {
+    if (!mobileExpanded) return;
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setMobileExpanded(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [mobileExpanded]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -59,183 +74,148 @@ export function HomeSearchBar({ variant = 'glass' }: HomeSearchBarProps) {
   const barSurface =
     variant === 'glass'
       ? 'hero-glass-card'
-      : 'bg-white border border-zinc-200 shadow-[0_14px_40px_-16px_rgba(20,22,25,0.14)]';
+      : 'bg-white border border-zinc-200 shadow-[0_14px_40px_-16px_rgba(43,48,78,0.14)]';
+
+  const selectClass =
+    'w-full lg:w-auto lg:min-w-[110px] border-0 border-b border-[#2b304e]/20 lg:border-b-0 lg:border-l lg:border-[#2b304e]/15 bg-transparent py-2.5 lg:py-2 lg:pl-3 text-xs font-medium text-[#2b304e] focus:border-[#F5C400] focus:outline-none cursor-pointer';
+
+  const filterSelects = (
+    <>
+      <label htmlFor="home-search-intent" className="sr-only">
+        Buy or Rent
+      </label>
+      <select
+        id="home-search-intent"
+        value={listingType}
+        onChange={(e) => {
+          setListingType(e.target.value as ListingType | 'ALL');
+          setBudget('ALL');
+        }}
+        className={selectClass}
+      >
+        <option value="ALL">Buy</option>
+        <option value="sale">For Sale</option>
+        <option value="rent">For Rent</option>
+      </select>
+
+      <label htmlFor="home-search-location" className="sr-only">
+        Nairobi Neighborhood
+      </label>
+      <select
+        id="home-search-location"
+        value={location}
+        onChange={(e) => setLocation(e.target.value)}
+        className={selectClass}
+      >
+        <option value="ALL">Nairobi</option>
+        {NAIROBI_LOCATIONS.map((loc) => (
+          <option key={loc} value={loc}>
+            {loc}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="home-search-type" className="sr-only">
+        All Type
+      </label>
+      <select
+        id="home-search-type"
+        value={propertyType}
+        onChange={(e) => setPropertyType(e.target.value)}
+        className={selectClass}
+      >
+        <option value="ALL">All Type</option>
+        {PROPERTY_TYPES.map((type) => (
+          <option key={type} value={type}>
+            {type}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="home-search-bedrooms" className="sr-only">
+        Bedroom
+      </label>
+      <select
+        id="home-search-bedrooms"
+        value={bedrooms}
+        onChange={(e) => setBedrooms(e.target.value)}
+        className={selectClass}
+      >
+        <option value="ALL">Bedroom</option>
+        {BEDROOM_OPTIONS.map((opt) => (
+          <option key={opt} value={opt}>
+            {opt === 'Studio' || opt === 'N/A' ? opt : `${opt} Bed`}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="home-search-budget" className="sr-only">
+        Any Budget
+      </label>
+      <select
+        id="home-search-budget"
+        value={budget}
+        onChange={(e) => setBudget(e.target.value)}
+        className={selectClass}
+      >
+        <option value="ALL">Any Budget</option>
+        {budgetOptions.map((band) => (
+          <option key={band.id} value={band.id}>
+            {band.label}
+          </option>
+        ))}
+      </select>
+
+      <button
+        type="submit"
+        className="btn-yellow inline-flex w-full shrink-0 items-center justify-center rounded-full px-7 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] lg:w-auto lg:py-2.5"
+      >
+        Search
+      </button>
+    </>
+  );
 
   return (
-    <div className="relative w-full max-w-sm">
-      <form onSubmit={handleSubmit} role="search" aria-label="Search Nairobi properties">
-        {/* Compact Search Pill */}
+    <form
+      ref={containerRef}
+      onSubmit={handleSubmit}
+      onClick={() => setMobileExpanded(true)}
+      onFocus={() => setMobileExpanded(true)}
+      role="search"
+      aria-label="Search Nairobi properties"
+      className={`w-full transition-all duration-300 ${barSurface} ${
+        mobileExpanded
+          ? 'rounded-2xl p-4 lg:rounded-full lg:p-2'
+          : 'max-w-xs rounded-full px-4 py-2 lg:max-w-none lg:rounded-full lg:p-2'
+      }`}
+    >
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-2">
         <div
-          className={`flex items-center justify-between gap-2 rounded-full py-1.5 pl-5 pr-1.5 transition-colors focus-within:border-[#F5C400] ${barSurface}`}
+          className={`flex min-w-0 flex-1 items-center gap-2.5 ${
+            mobileExpanded
+              ? 'border-b border-[#2b304e]/20 pb-2 lg:border-b-0 lg:pb-0 lg:pl-3'
+              : 'pl-1 lg:pl-3'
+          }`}
         >
-          <div className="flex flex-1 items-center gap-3">
-            <Search className="h-4 w-4 shrink-0 text-[#8A5E00]" aria-hidden="true" />
-            <label htmlFor="home-minimal-search" className="sr-only">
-              Search
-            </label>
-            <input
-              id="home-minimal-search"
-              type="search"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="Search Nairobi homes..."
-              className="w-full bg-transparent py-2 text-sm text-[#141619] placeholder:font-medium placeholder:text-[#141619] focus:outline-none"
-            />
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((prev) => !prev)}
-            aria-expanded={drawerOpen}
-            aria-controls="home-search-right-drawer"
-            aria-label="Toggle search filters"
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-              drawerOpen
-                ? 'bg-[#141619] text-[#F5C400]'
-                : 'glass-button-gleam'
-            }`}
-          >
-            <ChevronRight
-              className={`h-4 w-4 transition-transform duration-300 ${
-                drawerOpen ? 'rotate-180' : ''
-              }`}
-              aria-hidden="true"
-            />
-          </button>
+          <Search className="h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
+          <label htmlFor="home-minimal-search" className="sr-only">
+            Search for homes in Nairobi
+          </label>
+          <input
+            id="home-minimal-search"
+            type="search"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder="Search for homes in Nairobi"
+            className="w-full min-w-0 bg-transparent py-1.5 text-sm font-medium text-[#2b304e] placeholder:text-[#2b304e]/80 focus:outline-none"
+          />
         </div>
 
-        {/* Single-column filter drawer sliding/opening toward the right on desktop */}
-        {drawerOpen && (
-          <div
-            id="home-search-right-drawer"
-            className="hero-glass-card relative z-30 mt-3 w-full rounded-2xl p-4 md:absolute md:bottom-0 md:left-full md:ml-3.5 md:mt-0 md:w-[270px]"
-          >
-            <div className="flex flex-col gap-2.5">
-              {/* Intent toggle */}
-              <div className="flex items-center gap-1.5">
-                {(['ALL', 'sale', 'rent'] as const).map((intent) => {
-                  const active = listingType === intent;
-                  const label = intent === 'ALL' ? 'All' : intent === 'sale' ? 'Buy' : 'Rent';
-                  return (
-                    <button
-                      key={intent}
-                      type="button"
-                      onClick={() => {
-                        setListingType(intent);
-                        setBudget('ALL');
-                      }}
-                      aria-pressed={active}
-                      className={`flex-1 rounded-full py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                        active
-                          ? 'bg-[#F5C400] text-[#0B0C0E]'
-                          : 'bg-white/75 text-zinc-700 hover:bg-[#FEF8DB] hover:text-[#141619]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-search-location"
-                  className="mb-1 block font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A5E00]"
-                >
-                  Location
-                </label>
-                <select
-                  id="home-search-location"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="w-full border-0 border-b border-zinc-300 bg-transparent py-1.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
-                >
-                  <option value="ALL">All Nairobi</option>
-                  {NAIROBI_LOCATIONS.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-search-type"
-                  className="mb-1 block font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A5E00]"
-                >
-                  Property Type
-                </label>
-                <select
-                  id="home-search-type"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
-                  className="w-full border-0 border-b border-zinc-300 bg-transparent py-1.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
-                >
-                  <option value="ALL">All Types</option>
-                  {PROPERTY_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-search-bedrooms"
-                  className="mb-1 block font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A5E00]"
-                >
-                  Bedrooms
-                </label>
-                <select
-                  id="home-search-bedrooms"
-                  value={bedrooms}
-                  onChange={(e) => setBedrooms(e.target.value)}
-                  className="w-full border-0 border-b border-zinc-300 bg-transparent py-1.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
-                >
-                  <option value="ALL">Any Bedrooms</option>
-                  {BEDROOM_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt === 'Studio' || opt === 'N/A' ? opt : `${opt} Bedrooms`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="home-search-budget"
-                  className="mb-1 block font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A5E00]"
-                >
-                  Budget (KES)
-                </label>
-                <select
-                  id="home-search-budget"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  className="w-full border-0 border-b border-zinc-300 bg-transparent py-1.5 text-sm text-[#141619] focus:border-[#F5C400] focus:outline-none"
-                >
-                  <option value="ALL">Any Budget</option>
-                  {budgetOptions.map((band) => (
-                    <option key={band.id} value={band.id}>
-                      {band.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <button
-                type="submit"
-                className="glass-button-gleam mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.14em]"
-              >
-                <span>Apply Filters</span>
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        )}
-      </form>
-    </div>
+        {/* Always visible stretched row on desktop; toggled on mobile */}
+        <div className={`${mobileExpanded ? 'flex flex-col gap-3' : 'hidden'} lg:flex lg:flex-row lg:items-center lg:gap-2`}>
+          {filterSelects}
+        </div>
+      </div>
+    </form>
   );
 }

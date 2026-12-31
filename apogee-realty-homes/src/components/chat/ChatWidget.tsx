@@ -10,7 +10,15 @@ import {
 } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { CheckCircle2, MessageSquare, Send, Sparkles, X } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  MessageSquare,
+  RotateCcw,
+  Send,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import type { ChatSavedContext } from '@/types/property';
 
 interface UiChatMessage {
@@ -18,6 +26,7 @@ interface UiChatMessage {
   role: 'user' | 'assistant';
   content: string;
   createdAt: string;
+  isError?: boolean;
 }
 
 const VISITOR_TOKEN_KEY = 'apogee_chat_visitor_token_v1';
@@ -40,13 +49,18 @@ const QUICK_PROMPTS = [
 
 let localMessageCounter = 0;
 
-function createLocalMessage(role: 'user' | 'assistant', content: string): UiChatMessage {
+function createLocalMessage(
+  role: 'user' | 'assistant',
+  content: string,
+  isError = false
+): UiChatMessage {
   localMessageCounter += 1;
   return {
     id: `${role}-${localMessageCounter}`,
     role,
     content,
     createdAt: '',
+    isError,
   };
 }
 
@@ -54,14 +68,17 @@ function subscribeHydration() {
   return () => {};
 }
 
+function createFreshVisitorToken(): string {
+  return typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `visitor-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 function getOrCreateVisitorToken(): string {
   try {
     const existing = window.localStorage.getItem(VISITOR_TOKEN_KEY);
     if (existing) return existing;
-    const created =
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : `visitor-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const created = createFreshVisitorToken();
     window.localStorage.setItem(VISITOR_TOKEN_KEY, created);
     return created;
   } catch {
@@ -87,7 +104,7 @@ function renderMessageContent(content: string): ReactNode {
         <Link
           key={`${lineIdx}-${match.index}`}
           href={match[2]}
-          className="font-medium text-[#0a0a0a] underline decoration-zinc-400 underline-offset-2 hover:decoration-[#0a0a0a]"
+          className="font-semibold text-[#2b304e] underline decoration-[#F5C400] decoration-2 underline-offset-2 hover:text-[#2b304e]/80"
         >
           {match[1]}
         </Link>
@@ -121,6 +138,7 @@ export function ChatWidget() {
   const [leadCaptured, setLeadCaptured] = useState(false);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [hasError, setHasError] = useState(false);
   const [sessionLoaded, setSessionLoaded] = useState(false);
 
   const listEndRef = useRef<HTMLDivElement | null>(null);
@@ -225,7 +243,22 @@ export function ChatWidget() {
     if (isOpen) {
       listEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isOpen]);
+  }, [messages, sending, hasError, isOpen]);
+
+  const handleStartNewConversation = () => {
+    try {
+      const nextToken = createFreshVisitorToken();
+      window.localStorage.setItem(VISITOR_TOKEN_KEY, nextToken);
+      window.localStorage.removeItem(FALLBACK_HISTORY_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    setMessages([WELCOME_MESSAGE]);
+    setSavedContext({});
+    setLeadCaptured(false);
+    setHasError(false);
+    setInput('');
+  };
 
   const sendMessage = async (textToSend: string) => {
     const trimmed = textToSend.trim();
@@ -237,6 +270,7 @@ export function ChatWidget() {
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
     setInput('');
+    setHasError(false);
     setSending(true);
 
     try {
@@ -259,10 +293,12 @@ export function ChatWidget() {
         error?: string;
       };
 
+      if (!response.ok || (!data.reply && data.error)) {
+        throw new Error(data.error || 'Assistant unavailable');
+      }
+
       const replyContent =
-        data.reply ||
-        data.error ||
-        'Please try again or WhatsApp us on +254 721 426 508.';
+        data.reply || 'Our assistant is currently unavailable.';
 
       const assistantMsg = createLocalMessage('assistant', replyContent);
 
@@ -290,11 +326,13 @@ export function ChatWidget() {
         }
       }
     } catch {
+      setHasError(true);
       setMessages((prev) => [
         ...prev,
         createLocalMessage(
           'assistant',
-          'Sorry, I could not connect right now. You can message our team directly on WhatsApp at +254 721 426 508.'
+          'Our assistant is currently unavailable.',
+          true
         ),
       ]);
     } finally {
@@ -330,18 +368,18 @@ export function ChatWidget() {
         aria-label={isOpen ? 'Close 24/7 AI property assistant' : 'Open 24/7 AI property assistant'}
         aria-hidden={!isButtonVisible}
         tabIndex={isButtonVisible ? 0 : -1}
-        className={`btn-gleam fixed bottom-[4.75rem] right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#F5C400] bg-[#111316] text-white shadow-[0_14px_34px_rgba(20,22,25,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1e2228] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] focus-visible:ring-offset-2 sm:bottom-[4.5rem] sm:h-11 sm:w-auto sm:gap-2 sm:px-4 ${
+        className={`btn-blue fixed bottom-[4.75rem] right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#F5C400] shadow-[0_14px_34px_rgba(43,48,78,0.28)] transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] focus-visible:ring-offset-2 sm:bottom-[4.5rem] sm:h-11 sm:w-auto sm:gap-2.5 sm:px-5 ${
           isButtonVisible
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : 'translate-y-4 opacity-0 pointer-events-none'
         }`}
       >
         {isOpen ? (
-          <X className="h-4 w-4 shrink-0 text-[#F5C400]" aria-hidden="true" />
+          <X className="h-5 w-5 shrink-0 text-[#F5C400]" strokeWidth={1.75} aria-hidden="true" />
         ) : (
-          <MessageSquare className="h-4 w-4 shrink-0 text-[#F5C400]" aria-hidden="true" />
+          <MessageSquare className="h-5 w-5 shrink-0 text-[#F5C400]" strokeWidth={1.75} aria-hidden="true" />
         )}
-        <span className="hidden font-display text-[11px] font-semibold uppercase tracking-[0.12em] sm:inline">
+        <span className="hidden font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white sm:inline">
           {isOpen ? 'Close' : 'Ask Apogee AI'}
         </span>
       </button>
@@ -350,33 +388,47 @@ export function ChatWidget() {
         <section
           id="apogee-chat-panel"
           aria-label="Apogee Realty Homes 24/7 Assistant"
-          className="fixed bottom-36 right-5 z-50 flex h-[min(520px,calc(100vh-11rem))] w-[min(calc(100vw-2.5rem),390px)] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_rgba(20,22,25,0.16)]"
+          className="fixed bottom-36 right-5 z-50 flex h-[min(540px,calc(100vh-11rem))] w-[min(calc(100vw-2.5rem),400px)] flex-col overflow-hidden rounded-3xl border border-[#2b304e]/15 bg-white shadow-[0_28px_70px_rgba(43,48,78,0.25)]"
         >
-          <header className="flex items-center justify-between border-b border-zinc-200 bg-white px-5 py-4 text-[#141619]">
+          {/* Branded Complementary Blue Header */}
+          <header className="flex items-center justify-between border-b border-white/10 bg-[#2b304e] px-5 py-4 text-white">
             <div>
-              <p className="flex items-center gap-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A5E00]">
-                <Sparkles className="h-3 w-3 text-[#F5C400]" aria-hidden="true" />
-                <span>24/7 Property Assistant</span>
+              <p className="flex items-center gap-1.5 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#F5C400]">
+                <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>Apogee AI Assistant</span>
               </p>
-              <h2 className="mt-1 font-heading text-lg font-semibold text-[#141619]">
+              <h2 className="mt-1 font-heading text-base font-semibold text-white">
                 Apogee Realty Homes
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close chat panel"
-              className="rounded-full p-1.5 text-zinc-500 transition-colors hover:bg-[#FEF8DB] hover:text-[#141619]"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleStartNewConversation}
+                aria-label="Start new conversation"
+                title="Start new conversation"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[#F5C400] hover:text-[#F5C400]"
+              >
+                <RotateCcw className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                <span>New</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close chat panel"
+                className="rounded-full p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-[#F5C400]"
+              >
+                <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
           </header>
 
           {(contextTags.length > 0 || leadCaptured) && (
-            <div className="flex flex-wrap items-center gap-1.5 border-b border-zinc-100 bg-[#F5F6F8] px-4 py-2 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5 border-b border-[#2b304e]/10 bg-[#F5F6F8] px-4 py-2 text-[11px]">
               {leadCaptured && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5C400] px-2.5 py-0.5 text-[10px] font-semibold text-[#0B0C0E]">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#F5C400] px-2.5 py-0.5 text-[10px] font-bold text-[#2b304e]">
                   <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   Details Logged
                 </span>
@@ -384,7 +436,7 @@ export function ChatWidget() {
               {contextTags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-zinc-200 bg-white px-2.5 py-0.5 text-zinc-700"
+                  className="rounded-full border border-[#2b304e]/15 bg-white px-2.5 py-0.5 font-medium text-[#2b304e]"
                 >
                   {tag}
                 </span>
@@ -392,31 +444,45 @@ export function ChatWidget() {
             </div>
           )}
 
-          <div className="flex-1 space-y-4 overflow-y-auto bg-[#F5F6F8]/60 px-4 py-4">
+          {/* Message Feed */}
+          <div className="flex-1 space-y-4 overflow-y-auto bg-[#F5F6F8] px-4 py-5">
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex ${
+                className={`flex transition-all duration-300 ${
                   msg.role === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
                     msg.role === 'user'
-                      ? 'border border-[#F5C400]/70 bg-[#FEF8DB] text-[#141619]'
-                      : 'border border-zinc-200 bg-white text-zinc-800'
+                      ? 'rounded-br-sm bg-[#F5C400] font-medium text-[#2b304e]'
+                      : msg.isError
+                        ? 'rounded-bl-sm border border-[#2b304e]/20 bg-white text-[#2b304e]'
+                        : 'rounded-bl-sm border border-[#2b304e]/10 bg-white text-[#2b304e]'
                   }`}
                 >
-                  {msg.role === 'assistant'
-                    ? renderMessageContent(msg.content)
-                    : msg.content}
+                  {msg.isError ? (
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#2b304e]"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>{msg.content}</span>
+                    </div>
+                  ) : msg.role === 'assistant' ? (
+                    renderMessageContent(msg.content)
+                  ) : (
+                    msg.content
+                  )}
                 </div>
               </div>
             ))}
 
-            {messages.length <= 1 && (
-              <div className="space-y-2 pt-2">
-                <p className="font-display text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+            {messages.length <= 1 && !sending && (
+              <div className="space-y-2.5 pt-2">
+                <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#2b304e]/65">
                   Suggested Questions
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -425,7 +491,7 @@ export function ChatWidget() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendMessage(prompt)}
-                      className="rounded-full border border-zinc-300 bg-white px-3.5 py-1.5 text-left text-xs text-[#141619] transition-colors hover:border-[#F5C400] hover:bg-[#FEF8DB]"
+                      className="rounded-full border border-[#2b304e]/20 bg-white px-3.5 py-1.5 text-left text-xs font-medium text-[#2b304e] transition-colors hover:border-[#F5C400] hover:bg-[#F5C400]"
                     >
                       {prompt}
                     </button>
@@ -434,20 +500,52 @@ export function ChatWidget() {
               </div>
             )}
 
+            {/* Branded Animated Response Bubble */}
             {sending && (
-              <div className="flex justify-start">
-                <div className="border border-zinc-200 bg-white px-4 py-2.5 text-xs text-zinc-500">
-                  Checking listings and preparing response...
+              <div className="flex justify-start" aria-live="polite" aria-label="Assistant is typing">
+                <div className="inline-flex items-center gap-3 rounded-2xl rounded-bl-sm border border-[#2b304e]/12 bg-white px-4 py-3 shadow-sm">
+                  <span className="flex items-center gap-1.5">
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-[#2b304e]"
+                      style={{ animationDelay: '0ms' }}
+                    />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-[#F5C400]"
+                      style={{ animationDelay: '150ms' }}
+                    />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-[#2b304e]"
+                      style={{ animationDelay: '300ms' }}
+                    />
+                  </span>
+                  <span className="text-xs font-medium text-[#2b304e]/75">
+                    Preparing response...
+                  </span>
                 </div>
+              </div>
+            )}
+
+            {/* Start New Conversation action when an error occurs */}
+            {hasError && !sending && (
+              <div className="flex justify-start pt-1">
+                <button
+                  type="button"
+                  onClick={handleStartNewConversation}
+                  className="btn-yellow inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-[11px] font-bold uppercase tracking-[0.12em]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Start New Conversation</span>
+                </button>
               </div>
             )}
 
             <div ref={listEndRef} />
           </div>
 
+          {/* Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-zinc-200 bg-white p-3"
+            className="flex items-center gap-2 border-t border-[#2b304e]/10 bg-white p-3"
           >
             <label htmlFor="apogee-chat-input" className="sr-only">
               Ask about Nairobi properties
@@ -457,16 +555,16 @@ export function ChatWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about Nairobi locations, prices, or viewings..."
-              className="flex-1 border border-zinc-200 bg-[#F5F6F8] px-3.5 py-2 text-sm text-[#141619] placeholder:text-zinc-400 focus:border-[#F5C400] focus:bg-white focus:outline-none"
+              placeholder="Ask about Nairobi homes, prices, or viewings..."
+              className="flex-1 rounded-full border border-[#2b304e]/15 bg-[#F5F6F8] px-4 py-2.5 text-sm text-[#2b304e] placeholder:text-[#2b304e]/45 focus:border-[#2b304e] focus:bg-white focus:ring-2 focus:ring-[#F5C400]/45 focus:outline-none"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
               aria-label="Send message"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5C400] text-[#0B0C0E] transition-colors hover:bg-[#FFD426] disabled:opacity-50"
+              className="btn-yellow inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full disabled:opacity-50"
             >
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
           </form>
         </section>

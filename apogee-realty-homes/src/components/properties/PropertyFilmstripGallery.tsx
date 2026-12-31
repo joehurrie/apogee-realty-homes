@@ -40,7 +40,7 @@ export function PropertyFilmstripGallery({
       {/* Header row with controls */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-heading text-2xl font-normal tracking-tight text-[#141619] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-normal tracking-tight text-[#2b304e] sm:text-3xl">
             Photo Walkthrough
           </h2>
           <p className="mt-1 text-sm text-zinc-600">
@@ -56,7 +56,7 @@ export function PropertyFilmstripGallery({
             type="button"
             onClick={handlePrev}
             aria-label="Previous property photo"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-[#141619] transition-colors hover:border-[#F5C400] hover:bg-[#FEF8DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-[#2b304e] transition-colors hover:border-[#F5C400] hover:bg-[#FEF8DB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -64,7 +64,7 @@ export function PropertyFilmstripGallery({
             type="button"
             onClick={handleNext}
             aria-label="Next property photo"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5C400] text-[#0B0C0E] transition-colors hover:bg-[#FFD426] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F5C400] text-[#2b304e] transition-colors hover:bg-[#FFD426] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400]"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -85,7 +85,7 @@ export function PropertyFilmstripGallery({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1">
+        <div className="grid grid-cols-2 gap-3 lg:col-span-4 lg:grid-cols-2 lg:content-start">
           {photos.slice(0, 4).map((photo, idx) => {
             const selected = idx === clampedIndex;
             return (
@@ -94,30 +94,20 @@ export function PropertyFilmstripGallery({
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View photo ${idx + 1}: ${photo.seo_title}`}
-                className={`group relative flex items-center gap-3 overflow-hidden rounded-xl border p-2 text-left transition-all ${
+                className={`group relative aspect-[4/3] w-full overflow-hidden rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C400] ${
                   selected
-                    ? 'border-[#F5C400] bg-[#FEF8DB]'
-                    : 'border-zinc-200 bg-white hover:border-[#F5C400]/60'
+                    ? 'ring-2 ring-[#F5C400] ring-offset-2'
+                    : 'opacity-80 hover:opacity-100'
                 }`}
               >
-                <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-zinc-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.url}
-                    alt={photo.alt_text}
-                    title={photo.seo_title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 flex-1 pr-2">
-                  <p className="truncate font-display text-xs font-medium text-[#141619]">
-                    {photo.seo_title || `Photo ${idx + 1}`}
-                  </p>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] text-zinc-500">
-                    {photo.alt_text}
-                  </p>
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photo.url}
+                  alt={photo.alt_text}
+                  title={photo.seo_title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </button>
             );
           })}

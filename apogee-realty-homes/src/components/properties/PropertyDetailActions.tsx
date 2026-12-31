@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { AlertCircle, Bookmark, Calendar, Check, MessageCircle } from 'lucide-react';
@@ -19,10 +19,10 @@ export function PropertyDetailActions({ property }: PropertyDetailActionsProps) 
 
   return (
     <div className="glass-card card-glass-hover rounded-2xl p-7 sm:p-8">
-      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A5E00]">
+      <p className="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-[#2b304e]">
         Direct Coordination
       </p>
-      <h3 className="mt-3 font-heading text-2xl font-light tracking-tight text-[#141619]">
+      <h3 className="mt-3 font-heading text-2xl font-light tracking-tight text-[#2b304e]">
         Arrange a Viewing or Request Details
       </h3>
       <p className="mt-3 text-sm font-light leading-relaxed text-zinc-600">
@@ -33,10 +33,10 @@ export function PropertyDetailActions({ property }: PropertyDetailActionsProps) 
       {feedbackMessage && (
         <div
           role="alert"
-          className="mt-5 border border-amber-700/30 bg-amber-50 p-3.5 text-xs text-amber-950"
+          className="mt-5 border border-[#F5C400]/60 bg-[#FEF8DB] p-3.5 text-xs text-[#2b304e]"
         >
           <div className="flex items-start gap-2">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#2b304e]" aria-hidden="true" />
             <div>
               <p>{feedbackMessage}</p>
               <div className="mt-2 flex items-center gap-3">
@@ -46,7 +46,7 @@ export function PropertyDetailActions({ property }: PropertyDetailActionsProps) 
                 <button
                   type="button"
                   onClick={clearFeedback}
-                  className="text-amber-800 underline"
+                  className="text-[#2b304e] underline"
                 >
                   Dismiss
                 </button>
@@ -101,7 +101,7 @@ export function PropertyDetailActions({ property }: PropertyDetailActionsProps) 
         <div className="mt-4 border-t border-zinc-200 pt-4 text-center">
           <Link
             href="/shortlist"
-            className="font-display text-[11px] uppercase tracking-[0.2em] text-[#0a0a0a] underline hover:text-zinc-600"
+            className="font-display text-[11px] uppercase tracking-[0.2em] text-[#2b304e] underline hover:text-zinc-600"
           >
             Compare Shortlisted Properties
           </Link>

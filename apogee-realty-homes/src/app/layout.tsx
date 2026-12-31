@@ -74,9 +74,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${montserrat.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${jakarta.variable} ${inter.variable} ${montserrat.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="font-sans min-h-full flex flex-col bg-white text-[#141619] selection:bg-[#F5C400] selection:text-[#0B0C0E]">
+      <body className="font-sans min-h-full flex flex-col bg-white text-[#2b304e] selection:bg-[#F5C400] selection:text-[#2b304e]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

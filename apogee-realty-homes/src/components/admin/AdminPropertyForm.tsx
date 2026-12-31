@@ -218,7 +218,7 @@ export function AdminPropertyForm({
     <div className="border border-zinc-200 bg-white p-6 sm:p-8">
       <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
         <div>
-          <h2 className="font-serif text-3xl font-light text-[#0a0a0a]">
+          <h2 className="font-serif text-3xl font-light text-[#2b304e]">
             {isEditing ? `Edit: ${initialProperty?.title}` : 'Create New Listing'}
           </h2>
           <p className="mt-1 text-xs text-zinc-500">
@@ -231,7 +231,7 @@ export function AdminPropertyForm({
           type="button"
           onClick={onCancel}
           aria-label="Close listing editor"
-          className="border border-zinc-300 p-2 text-zinc-600 hover:border-[#0a0a0a] hover:text-[#0a0a0a]"
+          className="border border-zinc-300 p-2 text-zinc-600 hover:border-[#2b304e] hover:text-[#2b304e]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -262,7 +262,7 @@ export function AdminPropertyForm({
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="e.g., 4-Bedroom Townhouse off Kiambu Road"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -283,7 +283,7 @@ export function AdminPropertyForm({
                 setSlug(e.target.value);
               }}
               placeholder="4-bedroom-townhouse-kiambu-road"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -298,7 +298,7 @@ export function AdminPropertyForm({
               id="prop-listing-type"
               value={listingType}
               onChange={(e) => setListingType(e.target.value as ListingType)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               <option value="sale">For Sale</option>
               <option value="rent">For Rent</option>
@@ -316,7 +316,7 @@ export function AdminPropertyForm({
               id="prop-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as PropertyStatus)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               {(Object.keys(PROPERTY_STATUS_LABELS) as PropertyStatus[]).map((key) => (
                 <option key={key} value={key}>
@@ -341,7 +341,7 @@ export function AdminPropertyForm({
               value={priceKes}
               onChange={(e) => setPriceKes(e.target.value)}
               placeholder="28000000"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -356,7 +356,7 @@ export function AdminPropertyForm({
               id="prop-region"
               value={region}
               onChange={(e) => setRegion(e.target.value as Region)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               <option value="Nairobi">Nairobi</option>
               <option value="Kiambu">Kiambu</option>
@@ -377,7 +377,7 @@ export function AdminPropertyForm({
               required
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
             <datalist id="apogee-submarket-list">
               {suggestedLocations.map((loc) => (
@@ -397,7 +397,7 @@ export function AdminPropertyForm({
               id="prop-type"
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value as PropertyType)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               {PROPERTY_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -418,7 +418,7 @@ export function AdminPropertyForm({
               id="prop-bedrooms"
               value={bedrooms}
               onChange={(e) => setBedrooms(e.target.value as BedroomOption)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               {BEDROOM_OPTIONS.map((b) => (
                 <option key={b} value={b}>
@@ -441,7 +441,7 @@ export function AdminPropertyForm({
               min={0}
               value={bathrooms}
               onChange={(e) => setBathrooms(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -459,7 +459,7 @@ export function AdminPropertyForm({
               value={areaLabel}
               onChange={(e) => setAreaLabel(e.target.value)}
               placeholder="e.g., 290 sqm or 0.5 Acre"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -474,7 +474,7 @@ export function AdminPropertyForm({
               id="prop-title-type"
               value={titleType}
               onChange={(e) => setTitleType(e.target.value as TitleType)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             >
               <option value="Freehold">Freehold</option>
               <option value="Leasehold">Leasehold</option>
@@ -496,7 +496,7 @@ export function AdminPropertyForm({
               value={yearBuilt}
               onChange={(e) => setYearBuilt(e.target.value)}
               placeholder="2024"
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -513,7 +513,7 @@ export function AdminPropertyForm({
               min={0}
               value={parkingSpaces}
               onChange={(e) => setParkingSpaces(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -529,7 +529,7 @@ export function AdminPropertyForm({
               type="text"
               value={serviceCharge}
               onChange={(e) => setServiceCharge(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -545,7 +545,7 @@ export function AdminPropertyForm({
               type="text"
               value={availabilityDate}
               onChange={(e) => setAvailabilityDate(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -555,11 +555,11 @@ export function AdminPropertyForm({
               type="checkbox"
               checked={isFeatured}
               onChange={(e) => setIsFeatured(e.target.checked)}
-              className="h-4 w-4 accent-[#0a0a0a]"
+              className="h-4 w-4 accent-[#2b304e]"
             />
             <label
               htmlFor="prop-featured"
-              className="font-display text-xs uppercase tracking-[0.16em] text-[#0a0a0a]"
+              className="font-display text-xs uppercase tracking-[0.16em] text-[#2b304e]"
             >
               Feature on Home Page
             </label>
@@ -580,7 +580,7 @@ export function AdminPropertyForm({
               required
               value={overview}
               onChange={(e) => setOverview(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
 
@@ -597,7 +597,7 @@ export function AdminPropertyForm({
               required
               value={surroundings}
               onChange={(e) => setSurroundings(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
             />
           </div>
         </div>
@@ -615,7 +615,7 @@ export function AdminPropertyForm({
             value={amenitiesText}
             onChange={(e) => setAmenitiesText(e.target.value)}
             placeholder="Borehole Water, Full Backup Generator, DSQ, 24/7 Security"
-            className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#0a0a0a]"
+            className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-sm text-[#2b304e]"
           />
         </div>
 
@@ -632,7 +632,7 @@ export function AdminPropertyForm({
               type="text"
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#2b304e]"
             />
           </div>
           <div>
@@ -647,7 +647,7 @@ export function AdminPropertyForm({
               type="text"
               value={seoDescription}
               onChange={(e) => setSeoDescription(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#2b304e]"
             />
           </div>
           <div>
@@ -662,7 +662,7 @@ export function AdminPropertyForm({
               type="text"
               value={seoKeywordsText}
               onChange={(e) => setSeoKeywordsText(e.target.value)}
-              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#0a0a0a]"
+              className="w-full border border-zinc-300 bg-[#F9F8F6] px-3 py-2 text-xs text-[#2b304e]"
             />
           </div>
         </div>
@@ -685,14 +685,14 @@ export function AdminPropertyForm({
           <button
             type="button"
             onClick={onCancel}
-            className="border border-zinc-300 px-6 py-3 font-display text-xs uppercase tracking-[0.18em] text-zinc-700 hover:border-[#0a0a0a]"
+            className="border border-zinc-300 px-6 py-3 font-display text-xs uppercase tracking-[0.18em] text-zinc-700 hover:border-[#2b304e]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="bg-[#0a0a0a] px-7 py-3 font-display text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-50"
+            className="bg-[#2b304e] px-7 py-3 font-display text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-zinc-800 disabled:opacity-50"
           >
             {saving
               ? 'Saving Listing...'
