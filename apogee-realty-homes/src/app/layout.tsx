@@ -75,9 +75,13 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${jakarta.variable} ${inter.variable} ${montserrat.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="font-sans min-h-full flex flex-col bg-white text-[#2b304e] selection:bg-[#F5C400] selection:text-[#2b304e]">
+      <body
+        suppressHydrationWarning
+        className="font-sans min-h-full flex flex-col bg-white text-[#2b304e] selection:bg-[#F5C400] selection:text-[#2b304e]"
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Database,
   Download,
   Edit3,
   ExternalLink,
@@ -72,7 +71,6 @@ export function AdminDashboard({
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [initializingDb, setInitializingDb] = useState(false);
 
   const refreshAdminData = async () => {
     const [propRes, leadsRes] = await Promise.all([
@@ -98,32 +96,6 @@ export function AdminDashboard({
   const handleLogout = async () => {
     await fetch('/api/admin/auth/logout', { method: 'POST' });
     router.refresh();
-  };
-
-  const handleInitAndSeedDb = async () => {
-    setInitializingDb(true);
-    setActionError(null);
-    setActionMessage(null);
-    try {
-      const res = await fetch('/api/admin/db/init', { method: 'POST' });
-      const data = (await res.json()) as {
-        error?: string;
-        seeded?: { inserted: number; skipped: number };
-      };
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to initialize database.');
-      }
-      await refreshAdminData();
-      setActionMessage(
-        `Neon PostgreSQL schema verified. Seeded ${data.seeded?.inserted ?? 0} sample listings (${data.seeded?.skipped ?? 0} already present).`
-      );
-    } catch (error) {
-      setActionError(
-        error instanceof Error ? error.message : 'Database initialization failed.'
-      );
-    } finally {
-      setInitializingDb(false);
-    }
   };
 
   const handleQuickPatch = async (
@@ -278,20 +250,6 @@ export function AdminDashboard({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {databaseConfigured && (
-              <button
-                type="button"
-                onClick={handleInitAndSeedDb}
-                disabled={initializingDb}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#F5C400] hover:text-[#F5C400] disabled:opacity-50"
-              >
-                <Database className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {initializingDb ? 'Syncing DB...' : 'Init / Seed DB'}
-                </span>
-              </button>
-            )}
-
             <Link
               href="/properties"
               className="btn-white inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em]"

@@ -55,7 +55,7 @@ const SERVICE_TRACKS = [
       'Title verification, physical viewings, and purchase coordination from shortlist to handover.',
     href: '/properties?listingType=sale',
     cta: 'Sale Listings',
-    image: '/uploads/pages/selling.JPEG',
+    image: '/uploads/pages/selling.jpeg',
     alt: 'Homeowners receiving keys to a newly acquired home in Nairobi',
   },
   {
@@ -65,7 +65,7 @@ const SERVICE_TRACKS = [
       'Inspected apartments and townhouses with clear utility terms and straightforward lease agreements.',
     href: '/properties?listingType=rent',
     cta: 'Rental Homes',
-    image: '/uploads/pages/letting.JPEG',
+    image: '/uploads/pages/letting.jpeg',
     alt: 'Bright modern apartment living room prepared for viewing in Nairobi',
   },
   {
@@ -75,7 +75,7 @@ const SERVICE_TRACKS = [
       'Tenant vetting, rent collection monitoring, and scheduled upkeep across Nairobi residences.',
     href: '/property-management',
     cta: 'Management Desk',
-    image: '/uploads/pages/manage.JPEG',
+    image: '/uploads/pages/manage.jpeg',
     alt: 'Property management and landlord oversight in Nairobi',
   },
 ] as const;

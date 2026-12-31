@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const CONTACT_HERO_PHOTO = '/uploads/pages/contact2.jpg';
-const CONTACT_SIDE_PHOTO = '/uploads/pages/homeowner1.jpg';
+const CONTACT_SIDE_PHOTO = '/uploads/pages/logo.png';
 
 export default function ContactPage() {
   return (
