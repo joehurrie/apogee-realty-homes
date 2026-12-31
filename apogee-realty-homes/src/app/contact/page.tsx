@@ -51,98 +51,103 @@ export default function ContactPage() {
         }
       />
 
-      <section className="bg-world-dots flex min-h-[90vh] w-full flex-col justify-center bg-[#F5F6F8] py-24 lg:py-32">
+      <section className="bg-world-dots w-full bg-[#F5F6F8] py-14 lg:py-20">
         <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12">
-            {/* 40% Architectural Photo + Frosted Direct Channels Card */}
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Compact Architectural Photo + Direct Channels Card */}
             <SlideInReveal direction="left" className="lg:col-span-5">
-              <div className="glass-card relative overflow-hidden rounded-2xl p-3">
-                <CurtainReveal variant="gleam" className="aspect-[4/5] w-full overflow-hidden rounded-xl">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={CONTACT_SIDE_PHOTO}
-                    alt="Modern residential exterior covered by Apogee Realty Homes"
-                    title="Get in Touch with Apogee Realty Homes"
-                    className="h-full w-full object-contain object-center"
-                  />
-                </CurtainReveal>
+              <div className="glass-card flex h-full flex-col justify-between overflow-hidden rounded-2xl p-4 sm:p-5">
+                <div>
+                  <CurtainReveal
+                    variant="gleam"
+                    className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#F5F6F8]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={CONTACT_SIDE_PHOTO}
+                      alt="Modern residential exterior covered by Apogee Realty Homes"
+                      title="Get in Touch with Apogee Realty Homes"
+                      className="h-full w-full object-contain object-center"
+                    />
+                  </CurtainReveal>
 
-                <div className="mt-3 rounded-xl p-6 sm:p-7">
-                  <h2 className="font-heading text-xl font-bold text-[#2b304e]">
-                    Direct Channels
-                  </h2>
+                  <div className="mt-5 px-1 sm:px-2">
+                    <h2 className="font-heading text-xl font-bold text-[#2b304e]">
+                      Direct Channels
+                    </h2>
 
-                  <dl className="mt-5 space-y-4 text-sm">
-                    <div className="flex items-start gap-3">
-                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
-                      <div>
-                        <dt className="text-xs font-medium text-zinc-500">Service Areas</dt>
-                        <dd className="font-medium text-[#2b304e]">
-                          {APOGEE_LOCATIONS_DISPLAY}
-                        </dd>
+                    <dl className="mt-4 space-y-3.5 text-sm">
+                      <div className="flex items-start gap-3">
+                        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-medium text-zinc-500">Service Areas</dt>
+                          <dd className="font-medium text-[#2b304e]">
+                            {APOGEE_LOCATIONS_DISPLAY}
+                          </dd>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="flex items-start gap-3">
-                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
-                      <div>
-                        <dt className="text-xs font-medium text-zinc-500">Phone / WhatsApp</dt>
-                        <dd>
-                          <a
-                            href="tel:+254721426508"
-                            className="font-medium text-[#2b304e] hover:text-[#F5C400]"
-                          >
-                            {APOGEE_PHONE_DISPLAY}
-                          </a>
-                        </dd>
+                      <div className="flex items-start gap-3">
+                        <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-medium text-zinc-500">Phone / WhatsApp</dt>
+                          <dd>
+                            <a
+                              href="tel:+254721426508"
+                              className="font-medium text-[#2b304e] hover:text-[#F5C400]"
+                            >
+                              {APOGEE_PHONE_DISPLAY}
+                            </a>
+                          </dd>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="flex items-start gap-3">
-                      <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
-                      <div>
-                        <dt className="text-xs font-medium text-zinc-500">Email</dt>
-                        <dd>
-                          <a
-                            href={`mailto:${APOGEE_EMAIL}`}
-                            className="break-all font-medium text-[#2b304e] hover:text-[#F5C400]"
-                          >
-                            {APOGEE_EMAIL}
-                          </a>
-                        </dd>
+                      <div className="flex items-start gap-3">
+                        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-medium text-zinc-500">Email</dt>
+                          <dd>
+                            <a
+                              href={`mailto:${APOGEE_EMAIL}`}
+                              className="break-all font-medium text-[#2b304e] hover:text-[#F5C400]"
+                            >
+                              {APOGEE_EMAIL}
+                            </a>
+                          </dd>
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
-                      <div>
-                        <dt className="text-xs font-medium text-zinc-500">Desk Hours</dt>
-                        <dd className="font-medium text-[#2b304e]">{APOGEE_WORKING_HOURS}</dd>
+                      <div className="flex items-start gap-3">
+                        <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#2b304e]" strokeWidth={1.75} aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-medium text-zinc-500">Desk Hours</dt>
+                          <dd className="font-medium text-[#2b304e]">{APOGEE_WORKING_HOURS}</dd>
+                        </div>
                       </div>
-                    </div>
-                  </dl>
-
-                  <div className="mt-7 border-t border-zinc-200/70 pt-6">
-                    <a
-                      href={buildWhatsAppUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-white inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em]"
-                    >
-                      <MessageCircle className="h-5 w-5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
-                      <span>Chat on WhatsApp</span>
-                    </a>
+                    </dl>
                   </div>
+                </div>
+
+                <div className="mt-6 border-t border-zinc-200/70 px-1 pt-5 sm:px-2">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-white inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em]"
+                  >
+                    <MessageCircle className="h-5 w-5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
                 </div>
               </div>
             </SlideInReveal>
 
-            {/* 60% Clean Minimal Underline Form */}
+            {/* Clean Minimal Enquiry Form */}
             <SlideInReveal
               direction="right"
-              className="glass-card rounded-2xl p-7 sm:p-12 lg:col-span-7"
+              className="glass-card rounded-2xl p-6 sm:p-9 lg:col-span-7"
             >
-              <div className="mb-8 border-b border-zinc-100 pb-6">
+              <div className="mb-6 border-b border-zinc-100 pb-5">
                 <h2 className="font-heading text-2xl font-bold tracking-tight text-[#2b304e]">
                   Send an Enquiry
                 </h2>
